@@ -1,0 +1,968 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>One Last Question | Our Little Universe</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 10% 15%, #fff 0 2px, transparent 3px),
+                radial-gradient(circle at 90% 30%, #fff 0 2px, transparent 3px),
+                linear-gradient(135deg, #fff0f6, #ffe0ed, #fff5f9);
+            background-size: 55px 55px, 70px 70px, cover;
+            color: #765565;
+        }
+
+        .final-page {
+            width: 92%;
+            max-width: 780px;
+            margin: 65px auto;
+            padding: 45px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background: rgba(255,255,255,0.88);
+            border: 3px solid white;
+            border-radius: 35px;
+            box-shadow: 0 18px 50px rgba(220,100,150,0.18);
+            animation: finalAppear 1s ease;
+        }
+
+        .final-page::before,
+        .final-page::after {
+            content: "✧";
+            position: absolute;
+            color: #edb2c9;
+            font-size: 35px;
+            pointer-events: none;
+        }
+
+        .final-page::before {
+            top: 20px;
+            left: 20px;
+        }
+
+        .final-page::after {
+            right: 20px;
+            bottom: 20px;
+        }
+
+        .final-top-decoration {
+            font-size: 27px;
+            letter-spacing: 10px;
+            margin-bottom: 22px;
+            color: #d990ae;
+        }
+
+        .final-kitty {
+            width: 155px;
+            max-width: 45%;
+            display: block;
+            margin: 0 auto 18px;
+            filter: drop-shadow(0 7px 9px rgba(190,120,150,0.2));
+            animation: kittyFloat 3s ease-in-out infinite;
+        }
+
+        .final-label {
+            color: #c17b9b;
+            letter-spacing: 4px;
+            font-size: 11px;
+            margin: 22px 0 15px;
+            font-weight: bold;
+        }
+
+        .secret-title,
+        .final-title {
+            color: #d85b91;
+            font-family: Georgia, serif;
+            font-size: clamp(30px, 6vw, 46px);
+            line-height: 1.3;
+            margin-bottom: 18px;
+        }
+
+        .secret-description {
+            color: #987487;
+            line-height: 1.9;
+            margin: 20px auto 28px;
+            max-width: 520px;
+        }
+
+        .secret-input,
+        .message-input {
+            width: 100%;
+            max-width: 400px;
+            padding: 15px;
+            border: 2px solid #f3c1d6;
+            border-radius: 17px;
+            outline: none;
+            color: #b66f91;
+            background: #fff8fb;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+
+        .secret-input {
+            max-width: 280px;
+            text-align: center;
+            font-size: 21px;
+            letter-spacing: 7px;
+        }
+
+        .secret-input:focus,
+        .message-input:focus {
+            border-color: #d990ae;
+            box-shadow: 0 0 13px rgba(245,164,197,0.4);
+        }
+
+        .message-input {
+            min-height: 180px;
+            resize: vertical;
+            text-align: left;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .main-button,
+        .answer-button {
+            border: none;
+            border-radius: 35px;
+            color: white;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: bold;
+            transition: 0.3s;
+            box-shadow: 0 6px 15px rgba(190,120,150,0.18);
+        }
+
+        .main-button {
+            display: block;
+            margin: 23px auto;
+            padding: 15px 32px;
+            background: linear-gradient(135deg, #f5a5c5, #df78a5);
+        }
+
+        .main-button:hover,
+        .answer-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(190,120,150,0.25);
+        }
+
+        .main-button:disabled,
+        .answer-button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+            transform: none;
+        }
+
+        .final-subtitle {
+            color: #a77c91;
+            font-size: 14px;
+            line-height: 1.9;
+            margin: 20px auto;
+            max-width: 520px;
+        }
+
+        .final-divider {
+            color: #d990ae;
+            font-size: 25px;
+            letter-spacing: 10px;
+            margin: 30px 0;
+        }
+
+        .page-section {
+            display: none;
+            animation: sectionReveal 0.8s ease forwards;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        .final-message {
+            max-width: 560px;
+            margin: 25px auto;
+            padding: 30px;
+            text-align: left;
+            line-height: 2;
+            font-size: 15px;
+            color: #765565;
+            background: #fff8fb;
+            border: 1px solid #f6d9e5;
+            border-radius: 22px;
+            box-shadow: 0 7px 20px rgba(190,120,150,0.08);
+        }
+
+        .final-message p {
+            margin: 0 0 17px;
+        }
+
+        .final-message p:last-child {
+            margin-bottom: 0;
+        }
+
+        .question-box {
+            margin: 30px auto;
+            padding: 32px 20px;
+            max-width: 580px;
+            border-radius: 25px;
+            background: linear-gradient(140deg, #fff0f6, #ffe2ed);
+            border: 1px dashed #e7a6bf;
+        }
+
+        .final-question {
+            color: #b66f91;
+            font-family: Georgia, serif;
+            font-size: clamp(25px, 5vw, 37px);
+            line-height: 1.5;
+            margin: 15px 0;
+        }
+
+        .answer-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .answer-button {
+            min-width: 145px;
+            padding: 15px 27px;
+            border: 2px solid white;
+        }
+
+        .yes-button {
+            background: linear-gradient(135deg, #f5a5c5, #df78a5);
+        }
+
+        .later-button {
+            background: linear-gradient(135deg, #cda8bb, #b88ca4);
+        }
+
+        .status-message {
+            display: none;
+            margin: 20px auto;
+            padding: 18px;
+            max-width: 500px;
+            background: #fff0f6;
+            border: 1px solid #f3ccdc;
+            border-radius: 18px;
+            color: #a76e88;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .message-card {
+            background: #fff8fb;
+            border: 1px dashed #e7a6bf;
+            padding: 25px 18px;
+            border-radius: 25px;
+            margin: 25px auto;
+            max-width: 560px;
+        }
+
+        .memory-card {
+            background: linear-gradient(135deg, #fff0f6, #ffe3ed);
+            border: 1px solid #f3c7d9;
+            border-radius: 27px;
+            padding: 35px 20px;
+            margin: 25px auto;
+            max-width: 560px;
+        }
+
+        .memory-kitty {
+            width: 135px;
+            max-width: 40%;
+            margin: 0 auto 15px;
+            display: block;
+            animation: kittyFloat 3s ease-in-out infinite;
+        }
+
+        .memory-title {
+            font-family: Georgia, serif;
+            color: #b66f91;
+            font-size: 29px;
+            margin: 12px 0;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 30px;
+            color: #b66f91;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-button:hover {
+            color: #8f506e;
+        }
+
+        .floating-decoration {
+            position: fixed;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.65;
+            animation: kittyFloat 4s ease-in-out infinite;
+        }
+
+        .floating-one {
+            top: 18%;
+            left: 4%;
+            font-size: 28px;
+        }
+
+        .floating-two {
+            top: 58%;
+            right: 4%;
+            font-size: 26px;
+            animation-delay: 1s;
+        }
+
+        .floating-three {
+            bottom: 8%;
+            left: 7%;
+            font-size: 23px;
+            animation-delay: 2s;
+        }
+
+        .error-message {
+            display: none;
+            color: #c65e83;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        .final-footer {
+            margin-top: 35px;
+            color: #c18ba4;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        @keyframes finalAppear {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes sectionReveal {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes kittyFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-9px);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .final-page {
+                width: 94%;
+                margin: 35px auto;
+                padding: 35px 17px;
+                border-radius: 27px;
+            }
+
+            .final-kitty {
+                width: 125px;
+            }
+
+            .final-message {
+                padding: 22px 18px;
+                font-size: 14px;
+            }
+
+            .question-box {
+                padding: 25px 15px;
+            }
+
+            .answer-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .answer-button {
+                width: 100%;
+                max-width: 260px;
+            }
+
+            .floating-decoration {
+                font-size: 18px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <button id="musicButton" class="music-button">
+        ▶ Putar Musik 🎵
+    </button>
+
+    <div class="floating-decoration floating-one">♡</div>
+    <div class="floating-decoration floating-two">✧</div>
+    <div class="floating-decoration floating-three">🌷</div>
+
+
+    <main class="final-page">
+
+        <div class="final-top-decoration">🎀 ✧ 🌸 ✧ 🎀</div>
+
+
+        <!-- HALAMAN SANDI -->
+        <section id="secretSection">
+
+            <img
+                src="assets/decorations/kitty/hello-kitty10.png"
+                alt="Hello Kitty memeluk boneka"
+                class="final-kitty"
+            >
+
+            <p class="final-label">A LITTLE SECRET</p>
+
+            <h1 class="secret-title">
+                A Secret Just for You
+            </h1>
+
+            <p class="secret-description">
+                Sebelum melanjutkan perjalanan ini,
+                ada satu rahasia kecil yang harus kamu pecahkan.
+                <br><br>
+                Masukkan tanggal lahir seseorang yang membuat
+                website kecil ini untukmu. ♡
+            </p>
+
+            <div class="message-card">
+
+                <div style="font-size: 35px; margin-bottom: 15px;">
+                    🔐
+                </div>
+
+                <input
+                    type="password"
+                    id="secretPassword"
+                    class="secret-input"
+                    placeholder="DDMMYYYY"
+                    maxlength="8"
+                    inputmode="numeric"
+                    autocomplete="off"
+                    aria-label="Masukkan sandi"
+                >
+
+                <button
+                    class="main-button"
+                    onclick="unlockSecret()"
+                >
+                    Unlock Our Secret ♡
+                </button>
+
+                <p id="errorMessage" class="error-message">
+                    Hmm... sepertinya sandinya belum tepat.
+                    Coba ingat-ingat lagi ya! 💗
+                </p>
+
+            </div>
+
+            <p class="final-subtitle">
+                A little memory is the key to this little universe.
+            </p>
+
+        </section>
+
+
+        <!-- HALAMAN PERTANYAAN -->
+        <section id="questionSection" class="page-section">
+
+            <img
+                src="assets/decorations/kitty/hello-kitty11.png"
+                alt="Hello Kitty membawa hati"
+                class="final-kitty"
+            >
+
+            <p class="final-label">THE FINAL CHAPTER</p>
+
+            <h1 class="final-title">
+                One Last Question
+            </h1>
+
+            <div class="final-divider">♡ ✧ ♡</div>
+
+            <div class="final-message">
+
+                <p>Untuk Hilya,</p>
+
+                <p>
+                    Terima kasih sudah menjadi bagian dari perjalanan ini.
+                    Aku senang dengan semua hal yang sudah kita lalui.
+                    Dari awal cerita kita, pertemuan-pertemuan sederhana saat
+                    liburan, sampai berbagai momen kecil yang ternyata
+                    begitu berarti bagiku.
+                </p>
+
+                <p>
+                    Aku tahu kita pernah membicarakan tentang kemungkinan
+                    untuk membawa hubungan ini ke arah yang lebih jelas.
+                    Dan sampai sekarang, keinginanku masih sama.
+                </p>
+
+                <p>
+                    Aku ingin kita mencoba membangun hubungan yang lebih jelas,
+                    saling mengenal lebih dalam, dan menciptakan lebih banyak
+                    cerita bersama.
+                </p>
+
+                <p>
+                    Aku tidak menjanjikan bahwa semuanya akan selalu mudah.
+                    Namun, aku ingin menjalani prosesnya dengan sungguh-sungguh,
+                    saling menghargai, dan saling memahami.
+                </p>
+
+            </div>
+
+            <div class="secret-decoration" style="font-size: 35px;">
+                💌
+            </div>
+
+            <div class="question-box">
+
+                <p class="final-label">
+                    A QUESTION FROM MY HEART
+                </p>
+
+                <h2 class="final-question">
+                    Hilya, Would You Like to Be My Girlfriend? ♡
+                </h2>
+
+                <p class="final-subtitle">
+                    Aku ingin memulai babak baru bersamamu,
+                    jika kamu juga menginginkannya.
+                </p>
+
+                <p class="final-subtitle">
+                    Jawaban yang kamu pilih akan dikirim melalui email
+                    kepadaku. Tidak perlu merasa terburu-buru. ♡
+                </p>
+
+                <div class="answer-buttons" id="answerButtons">
+
+                    <button
+                        class="answer-button yes-button"
+                        onclick="chooseAnswer('Mau')"
+                    >
+                        Mau ♡
+                    </button>
+
+                    <button
+                        class="answer-button later-button"
+                        onclick="chooseAnswer('Belum mau')"
+                    >
+                        Belum mau
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div id="answerResult" class="status-message"></div>
+
+        </section>
+
+
+        <!-- HALAMAN PESAN -->
+        <section id="messageSection" class="page-section">
+
+            <img
+                src="assets/decorations/kitty/hello-kitty12.png"
+                alt="Hello Kitty memeluk boneka"
+                class="final-kitty"
+            >
+
+            <p class="final-label">A LITTLE MESSAGE FOR ME</p>
+
+            <h1 class="final-title">
+                A Message From You
+            </h1>
+
+            <div class="final-divider">💌 ✧ 🌷</div>
+
+            <p class="final-message" style="text-align:center;">
+                Terima kasih sudah memberikan jawabanmu.
+                <br><br>
+                Sekarang, ada satu hal lagi yang ingin aku berikan:
+                ruang untukmu menyampaikan apa pun yang ingin kamu katakan.
+            </p>
+
+            <div class="message-card">
+
+                <textarea
+                    id="hilyaMessage"
+                    class="message-input"
+                    placeholder="Tuliskan pesanmu di sini... ♡"
+                    aria-label="Pesan untuk pembuat website"
+                ></textarea>
+
+                <p class="final-subtitle">
+                    Pesan ini akan dikirim ke emailku melalui website ini.
+                </p>
+
+                <button
+                    id="sendMessageButton"
+                    class="main-button"
+                    onclick="sendMessage()"
+                >
+                    Kirim Pesanku ♡
+                </button>
+
+                <div id="messageResult" class="status-message"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- HALAMAN KENANGAN -->
+        <section id="memorySection" class="page-section">
+
+            <img
+                src="assets/decorations/kitty/hello-kitty13.png"
+                alt="Hello Kitty membawa hati"
+                class="memory-kitty"
+            >
+
+            <p class="final-label">ONE MORE LITTLE SURPRISE</p>
+
+            <h1 class="final-title">
+                One More Memory?
+            </h1>
+
+            <div class="final-divider">📸 ✧ ♡</div>
+
+            <div class="memory-card">
+
+                <p class="memory-title">
+                    Our Little Memories
+                </p>
+
+                <p class="final-message" style="text-align:center; background:transparent; border:none; box-shadow:none; padding:10px;">
+                    Sebelum perjalanan kecil ini berakhir,
+                    masih ada beberapa kenangan yang ingin aku tunjukkan.
+                    <br><br>
+                    Apakah kamu ingin melihatnya? ♡
+                </p>
+
+                <div class="answer-buttons">
+
+                    <button
+                        class="answer-button yes-button"
+                        onclick="goToMemories()"
+                    >
+                        Mau ♡
+                    </button>
+
+                    <button
+                        class="answer-button later-button"
+                        onclick="goToClosing()"
+                    >
+                        Tidak
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <div class="final-divider">♡ ✧ ♡</div>
+
+        <a href="things.html" class="back-button final-back">
+            ← Kembali ke cerita sebelumnya
+        </a>
+
+        <p class="final-footer">
+            MADE WITH LOVE, MEMORIES & A LITTLE MAGIC
+        </p>
+
+    </main>
+
+
+    <!-- EMAILJS -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+    <!-- KONFIGURASI EMAILJS -->
+    <script src="email-config.js"></script>
+
+    <!-- MUSIK -->
+    <script src="music.js"></script>
+
+
+    <script>
+
+        // =====================================
+        // EMAILJS INITIALIZATION
+        // =====================================
+
+        emailjs.init({
+            publicKey: EMAILJS_CONFIG.publicKey
+        });
+
+
+        // =====================================
+        // SANDI RAHASIA
+        // =====================================
+
+        // Ganti teks di bawah dengan sandi lama
+        // yang sudah kamu gunakan sebelumnya.
+        const SECRET_CODE = "15042008";
+
+
+        function unlockSecret() {
+
+            const password =
+                document.getElementById("secretPassword").value;
+
+            const error =
+                document.getElementById("errorMessage");
+
+            const secret =
+                document.getElementById("secretSection");
+
+            const question =
+                document.getElementById("questionSection");
+
+            if (password === SECRET_CODE) {
+
+                error.style.display = "none";
+                secret.style.display = "none";
+                question.classList.add("active");
+
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+
+            } else {
+
+                error.style.display = "block";
+
+            }
+
+        }
+
+
+        document.getElementById("secretPassword")
+            .addEventListener("keydown", function(event) {
+
+                if (event.key === "Enter") {
+                    unlockSecret();
+                }
+
+            });
+
+
+        // =====================================
+        // STATUS MESSAGE
+        // =====================================
+
+        function showStatus(element, message) {
+
+            element.style.display = "block";
+            element.textContent = message;
+
+        }
+
+
+        // =====================================
+        // PAGE TRANSITION
+        // =====================================
+
+        function showPage(pageID) {
+
+            document.querySelectorAll(".page-section")
+                .forEach(section => {
+                    section.classList.remove("active");
+                });
+
+            const target = document.getElementById(pageID);
+
+            target.classList.add("active");
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+
+
+        // =====================================
+        // MENGIRIM JAWABAN
+        // =====================================
+
+        async function chooseAnswer(answer) {
+
+            const buttons =
+                document.getElementById("answerButtons");
+
+            const result =
+                document.getElementById("answerResult");
+
+            buttons.querySelectorAll("button")
+                .forEach(button => button.disabled = true);
+
+            showStatus(
+                result,
+                "Sedang mengirim jawabanmu... ♡"
+            );
+
+            try {
+
+                await emailjs.send(
+                    EMAILJS_CONFIG.serviceID,
+                    EMAILJS_CONFIG.answerTemplateID,
+                    {
+                        answer: answer
+                    }
+                );
+
+                showPage("messageSection");
+
+            } catch (error) {
+
+                console.error("Email error:", error);
+
+                showStatus(
+                    result,
+                    "Maaf, jawaban belum berhasil dikirim. " +
+                    "Periksa koneksi internet dan coba lagi."
+                );
+
+                buttons.querySelectorAll("button")
+                    .forEach(button => button.disabled = false);
+
+            }
+
+        }
+
+
+        // =====================================
+        // MENGIRIM PESAN
+        // =====================================
+
+        async function sendMessage() {
+
+            const messageInput =
+                document.getElementById("hilyaMessage");
+
+            const button =
+                document.getElementById("sendMessageButton");
+
+            const result =
+                document.getElementById("messageResult");
+
+            const message = messageInput.value.trim();
+
+            if (!message) {
+
+                showStatus(
+                    result,
+                    "Tulis pesanmu terlebih dahulu ya. ♡"
+                );
+
+                return;
+
+            }
+
+            button.disabled = true;
+
+            showStatus(
+                result,
+                "Pesanmu sedang dikirim... 💌"
+            );
+
+            try {
+
+                await emailjs.send(
+                    EMAILJS_CONFIG.serviceID,
+                    EMAILJS_CONFIG.messageTemplateID,
+                    {
+                        message: message
+                    }
+                );
+
+                showPage("memorySection");
+
+            } catch (error) {
+
+                console.error("Message error:", error);
+
+                showStatus(
+                    result,
+                    "Pesan belum berhasil dikirim. " +
+                    "Silakan periksa koneksi internet dan coba lagi."
+                );
+
+                button.disabled = false;
+
+            }
+
+        }
+
+
+        // =====================================
+        // NAVIGASI KENANGAN
+        // =====================================
+
+        function goToMemories() {
+
+            window.location.href = "memories.html";
+
+        }
+
+
+        function goToClosing() {
+
+            window.location.href = "closing.html";
+
+        }
+
+    </script>
+
+</body>
+</html>

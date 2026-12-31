@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Things I Never Said | Our Little Universe</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .things-page {
+            width: 90%;
+            max-width: 850px;
+            margin: 50px auto;
+            padding: 35px 25px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .things-top-decoration {
+            font-size: 25px;
+            color: #d990ae;
+            letter-spacing: 12px;
+            margin-bottom: 22px;
+        }
+
+        .things-kitty {
+            width: 155px;
+            max-width: 42%;
+            display: block;
+            margin: 0 auto 18px;
+            filter: drop-shadow(0 6px 8px rgba(190, 120, 150, 0.18));
+            animation: thingsFloat 3s ease-in-out infinite;
+        }
+
+        .things-label {
+            color: #c17b9b;
+            letter-spacing: 4px;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .things-title {
+            color: #b66f91;
+            font-size: clamp(30px, 6vw, 43px);
+            margin-bottom: 12px;
+            font-family: Georgia, serif;
+        }
+
+        .things-subtitle {
+            color: #987487;
+            line-height: 1.8;
+            max-width: 550px;
+            margin: 0 auto 30px;
+        }
+
+        .things-divider {
+            color: #d990ae;
+            font-size: 23px;
+            margin: 25px 0;
+            letter-spacing: 10px;
+        }
+
+        .things-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.88);
+            padding: 35px 30px;
+            margin: 28px 0;
+            border-radius: 24px;
+            box-shadow: 0 8px 25px rgba(190, 120, 150, 0.13);
+            border: 1px solid #f8dce8;
+            line-height: 1.95;
+            color: #765565;
+            text-align: center;
+        }
+
+        .things-card::before {
+            content: "🎀";
+            position: absolute;
+            top: -19px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 29px;
+        }
+
+        .things-card p {
+            margin: 12px 0;
+        }
+
+        .things-card-icon {
+            font-size: 27px;
+            margin-bottom: 12px;
+        }
+
+        .things-quote-card {
+            background: linear-gradient(135deg, #fff0f6, #ffe0ed);
+            padding: 35px 25px;
+            border: 1px dashed #e6a5bf;
+        }
+
+        .things-quote {
+            font-family: Georgia, serif;
+            font-style: italic;
+            font-size: clamp(19px, 4vw, 23px);
+            color: #b66f91;
+            line-height: 1.8;
+        }
+
+        .things-quote-caption {
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: #bd829c;
+            margin-top: 18px;
+        }
+
+        .things-side-decoration {
+            font-size: 24px;
+            margin: 12px;
+            opacity: 0.8;
+        }
+
+        .things-final-section {
+            background: linear-gradient(145deg, #fff7fa, #ffe5ef);
+            border: 1px solid #f3c7d9;
+            border-radius: 28px;
+            padding: 35px 20px;
+            margin-top: 35px;
+            box-shadow: 0 8px 25px rgba(190, 120, 150, 0.12);
+        }
+
+        .things-final-kitty {
+            width: 125px;
+            max-width: 38%;
+            margin: 0 auto 15px;
+            display: block;
+        }
+
+        .things-final-title {
+            color: #b66f91;
+            font-family: Georgia, serif;
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .things-next {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 14px 32px;
+            background: #d990ae;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            box-shadow: 0 5px 13px rgba(190, 120, 150, 0.2);
+            transition: 0.3s;
+        }
+
+        .things-next:hover {
+            background: #bd7294;
+            transform: translateY(-3px);
+        }
+
+        .things-back {
+            display: block;
+            margin-top: 28px;
+            color: #b66f91;
+            text-decoration: none;
+        }
+
+        .things-back:hover {
+            color: #8f506e;
+        }
+
+        .things-floating {
+            position: fixed;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.6;
+            animation: thingsFloat 4s ease-in-out infinite;
+        }
+
+        .things-floating.one {
+            top: 20%;
+            left: 3%;
+            font-size: 25px;
+        }
+
+        .things-floating.two {
+            top: 65%;
+            right: 4%;
+            font-size: 23px;
+            animation-delay: 1s;
+        }
+
+        .things-floating.three {
+            bottom: 8%;
+            left: 7%;
+            font-size: 20px;
+            animation-delay: 2s;
+        }
+
+        @keyframes thingsFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-9px);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .things-page {
+                width: 94%;
+                margin: 35px auto;
+                padding: 25px 12px;
+            }
+
+            .things-card {
+                padding: 30px 20px;
+                margin: 25px 0;
+            }
+
+            .things-kitty {
+                width: 125px;
+            }
+
+            .things-final-section {
+                padding: 28px 16px;
+            }
+
+            .things-floating {
+                font-size: 17px !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <button id="musicButton" class="music-button">
+        ▶ Putar Musik 🎵
+    </button>
+
+    <div class="things-floating one">♡</div>
+    <div class="things-floating two">✧</div>
+    <div class="things-floating three">🌷</div>
+
+    <main class="things-page">
+
+        <div class="things-top-decoration">🎀 ✧ 🌷 ✧ 🎀</div>
+
+        <img
+            src="assets/decorations/kitty/hello-kitty8.png"
+            alt="Hello Kitty memeluk boneka"
+            class="things-kitty"
+        >
+
+        <p class="things-label">CHAPTER 05</p>
+
+        <h1 class="things-title">Things I Never Said</h1>
+
+        <p class="things-subtitle">
+            Some feelings are easier to keep in our hearts,
+            until the right moment comes.
+        </p>
+
+        <div class="things-divider">♡ ✧ ♡</div>
+
+        <section class="things-card">
+            <div class="things-card-icon">💌</div>
+
+            <p>
+                Hilya, mungkin selama ini ada beberapa hal yang belum sempat
+                aku sampaikan dengan benar.
+            </p>
+
+            <p>
+                Aku bersyukur karena bisa mengenalmu dan melewati berbagai
+                momen bersama. Bahkan hal-hal sederhana yang mungkin terlihat
+                biasa saja, ternyata punya arti tersendiri bagiku.
+            </p>
+
+            <p>
+                Aku tidak tahu bagaimana perjalanan kita ke depannya.
+                Namun, aku berharap kita masih bisa menciptakan banyak
+                cerita baru, melewati hari-hari yang berbeda, dan saling
+                mengenal lebih dalam.
+            </p>
+
+            <div class="things-side-decoration">🌸 ♡ 🌸</div>
+        </section>
+
+        <section class="things-card things-quote-card">
+            <div class="things-card-icon">🧸</div>
+
+            <div class="things-quote">
+                "I don't need a perfect story. I just hope we can write
+                the next chapter together."
+            </div>
+
+            <div class="things-quote-caption">
+                A LITTLE THOUGHT FROM MY HEART
+            </div>
+        </section>
+
+        <section class="things-card">
+            <div class="things-card-icon">🌷</div>
+
+            <p>
+                Aku ingin kita mencoba membangun hubungan yang lebih jelas,
+                saling mengenal lebih dalam, dan menciptakan lebih banyak
+                cerita bersama.
+            </p>
+
+            <p>
+                Bukan karena aku ingin semuanya berjalan terburu-buru,
+                tetapi karena menurutku sesuatu yang berarti layak
+                untuk diperjuangkan dengan sungguh-sungguh.
+            </p>
+
+            <p>
+                Dan kali ini, ada satu hal yang ingin aku tanyakan langsung
+                kepadamu.
+            </p>
+
+            <div class="things-side-decoration">✧ 🎀 ✧</div>
+        </section>
+
+        <div class="things-final-section">
+
+            <img
+                src="assets/decorations/kitty/hello-kitty9.png"
+                alt="Hello Kitty membawa hati"
+                class="things-final-kitty"
+            >
+
+            <p class="things-label">A NEW CHAPTER AWAITS</p>
+
+            <h2 class="things-final-title">
+                Are You Ready?
+            </h2>
+
+            <p>
+                Every story has a moment that changes everything.
+                Maybe this is one of those moments. ♡
+            </p>
+
+            <a href="final.html" class="things-next">
+                One Last Question ♡
+            </a>
+
+        </div>
+
+        <div class="things-divider">✧ ♡ ✧</div>
+
+        <a href="home.html" class="things-back">
+            ← Kembali ke halaman sebelumnya
+        </a>
+
+        <div class="things-top-decoration" style="margin-top: 30px;">
+            Made with ♡ and a little bit of magic
+        </div>
+
+    </main>
+
+    <script src="music.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,453 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Little Memories | Our Little Universe</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body.memories-body {
+            display: block;
+            min-height: 100vh;
+            width: 100%;
+            overflow-x: hidden;
+            overflow-y: auto;
+            padding: 30px 0 60px;
+            background:
+                radial-gradient(circle at 10% 15%, #fff 0 3px, transparent 4px),
+                radial-gradient(circle at 90% 30%, #fff 0 3px, transparent 4px),
+                linear-gradient(135deg, #fff0f6, #ffe0ed, #fff5fa);
+            background-size: 65px 65px, 85px 85px, auto;
+        }
+
+        .memories-page {
+            width: 92%;
+            max-width: 1050px;
+            margin: 25px auto;
+            padding: 45px 35px;
+            text-align: center;
+            background: rgba(255,255,255,.94);
+            border: 4px solid white;
+            border-radius: 35px;
+            box-shadow: 0 15px 45px rgba(220,100,150,.18);
+            position: relative;
+            overflow: visible;
+        }
+
+        .memories-page::before,
+        .memories-page::after {
+            content: "🎀";
+            position: absolute;
+            font-size: 48px;
+            top: -25px;
+        }
+
+        .memories-page::before {
+            left: 25px;
+            transform: rotate(-15deg);
+        }
+
+        .memories-page::after {
+            right: 25px;
+            transform: rotate(15deg);
+        }
+
+        .memory-decoration {
+            font-size: 35px;
+            margin-bottom: 12px;
+            letter-spacing: 10px;
+        }
+
+        .memory-kitty {
+            width: 125px;
+            height: 125px;
+            object-fit: contain;
+            margin: 5px auto 15px;
+            display: block;
+            filter: drop-shadow(0 5px 7px rgba(220,100,150,.15));
+            animation: kittyFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes kittyFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .memory-heading {
+            color: #d85b91;
+            font-family: Georgia, serif;
+            font-size: clamp(32px, 6vw, 48px);
+            margin: 12px 0;
+            text-shadow: 2px 3px 0 #ffe1ed;
+        }
+
+        .memory-subtitle {
+            color: #e69ab8;
+            font-size: 13px;
+            letter-spacing: 4px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .memory-description {
+            color: #987487;
+            line-height: 2;
+            max-width: 650px;
+            margin: 0 auto 35px;
+            font-size: 15px;
+        }
+
+        .memory-divider {
+            color: #e99cba;
+            font-size: 22px;
+            margin: 25px 0 35px;
+            letter-spacing: 8px;
+        }
+
+        /* GALERI FOTO */
+
+        .memory-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 35px;
+            width: 100%;
+        }
+
+        .memory-card {
+            min-width: 0;
+            padding: 15px 15px 22px;
+            background: #fff;
+            border: 1px solid #f8d8e5;
+            border-radius: 13px;
+            box-shadow: 0 8px 22px rgba(180,100,140,.16);
+            transform: rotate(-1.5deg);
+            transition: .35s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .memory-card:nth-child(even) {
+            transform: rotate(1.5deg);
+        }
+
+        .memory-card::before {
+            content: "♡";
+            position: absolute;
+            top: -18px;
+            right: 15px;
+            color: #e58caf;
+            font-size: 30px;
+            z-index: 2;
+        }
+
+        .memory-card:hover {
+            transform: rotate(0deg) translateY(-7px) scale(1.015);
+            box-shadow: 0 15px 30px rgba(210,110,155,.23);
+        }
+
+        .memory-card img {
+            display: block;
+            width: 100%;
+            height: 340px;
+            object-fit: cover;
+            border-radius: 8px;
+            background: #ffeaf2;
+        }
+
+        .memory-caption {
+            color: #b66f91;
+            margin-top: 17px;
+            font-family: Georgia, serif;
+            font-size: 18px;
+        }
+
+        .memory-note {
+            color: #c69aae;
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        .memory-bottom-note {
+            margin: 45px auto 10px;
+            max-width: 650px;
+            padding: 25px;
+            background: #fff1f6;
+            border: 2px dashed #efb0c9;
+            border-radius: 22px;
+            color: #b66f91;
+            line-height: 1.9;
+        }
+
+        .memory-bottom-note h2 {
+            font-family: Georgia, serif;
+            font-size: 25px;
+            margin-bottom: 12px;
+            color: #d85b91;
+        }
+
+        .memory-next {
+            display: inline-block;
+            margin-top: 35px;
+            padding: 15px 32px;
+            background: linear-gradient(135deg, #f5a5c5, #df78a5);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            box-shadow: 0 6px 15px rgba(220,100,150,.2);
+            transition: .3s;
+        }
+
+        .memory-next:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(220,100,150,.3);
+        }
+
+        .memory-back {
+            display: block;
+            margin-top: 22px;
+            color: #c47c9d;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        /* FOTO SAAT DIKLIK */
+
+        .photo-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(50,20,40,.90);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .photo-modal.active {
+            display: flex;
+        }
+
+        .photo-modal img {
+            max-width: 90%;
+            max-height: 82vh;
+            object-fit: contain;
+            border: 8px solid white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,.3);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        /* TABLET */
+
+        @media (max-width: 750px) {
+            .memory-gallery {
+                gap: 25px;
+            }
+
+            .memory-card img {
+                height: 270px;
+            }
+
+            .memories-page {
+                padding: 40px 22px;
+            }
+        }
+
+        /* HP */
+
+        @media (max-width: 480px) {
+            body.memories-body {
+                padding: 15px 0 35px;
+            }
+
+            .memories-page {
+                width: 94%;
+                padding: 35px 15px;
+                margin: 12px auto;
+                border-radius: 25px;
+            }
+
+            .memories-page::before,
+            .memories-page::after {
+                font-size: 32px;
+            }
+
+            .memory-kitty {
+                width: 105px;
+                height: 105px;
+            }
+
+            .memory-gallery {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .memory-card {
+                max-width: 400px;
+                width: 100%;
+                margin: auto;
+                padding: 13px 13px 20px;
+            }
+
+            .memory-card img {
+                height: 320px;
+            }
+
+            .memory-description {
+                font-size: 14px;
+            }
+
+            .memory-bottom-note {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body class="memories-body">
+
+    <button id="musicButton" class="music-button">
+        ▶ Putar Musik 🎵
+    </button>
+
+    <main class="memories-page">
+
+        <div class="memory-decoration">🎀 📸 ✨</div>
+
+        <img
+            src="assets/decorations/kitty/hello-kitty14.png"
+            alt="Hello Kitty"
+            class="memory-kitty"
+        >
+
+        <p class="memory-subtitle">OUR LITTLE GALLERY</p>
+
+        <h1 class="memory-heading">Little Pieces of Us</h1>
+
+        <p class="memory-description">
+            Ada banyak hal sederhana yang mungkin terlihat biasa
+            bagi orang lain, tetapi selalu punya tempat tersendiri
+            dalam ingatanku.
+            <br><br>
+            Ini beberapa potongan kecil dari cerita kita. ♡
+            <br>
+            Setiap foto punya cerita, dan setiap cerita punya tempat
+            tersendiri di hatiku.
+        </p>
+
+        <div class="memory-divider">
+            ♡ ─── 🎀 ─── ♡
+        </div>
+
+        <div class="memory-gallery" id="memoryGallery">
+            <!-- 40 foto dibuat otomatis oleh JavaScript -->
+        </div>
+
+        <div class="memory-bottom-note">
+            <h2>To More Little Memories ♡</h2>
+            Terima kasih sudah menjadi bagian dari cerita ini.
+            Semoga masih banyak hal sederhana yang bisa kita
+            kenang dan ceritakan di kemudian hari.
+            <br>
+            One picture, a thousand little feelings. 🎀
+        </div>
+
+        <div style="font-size: 30px; margin-top: 30px;">
+            🌷 ♡ 🧸 ♡ 🌷
+        </div>
+
+        <a href="closing.html" class="memory-next">
+            Continue to the Last Page ♡
+        </a>
+
+        <a href="final.html" class="memory-back">
+            ← Back to the Previous Page
+        </a>
+
+    </main>
+
+    <div class="photo-modal" id="photoModal" onclick="closePhoto()">
+        <button class="modal-close" aria-label="Tutup foto"
+            onclick="event.stopPropagation(); closePhoto();">
+            ×
+        </button>
+        <img id="enlargedPhoto" src="" alt="Foto kenangan">
+    </div>
+
+    <script src="music.js"></script>
+
+    <script>
+        const gallery = document.getElementById("memoryGallery");
+
+        // Membuat 40 kartu foto secara otomatis
+        for (let i = 1; i <= 40; i++) {
+            const card = document.createElement("div");
+            card.className = "memory-card";
+
+            card.onclick = function () {
+                openPhoto(this);
+            };
+
+            // Nomor 19 dan 33-40 menggunakan PNG
+            const extension = (i === 19 || i >= 33) ? "png" : "jpg";
+
+            card.innerHTML = `
+                <img
+                    src="./assets/photos/memories${i}.${extension}"
+                    alt="Kenangan ${i}"
+                    loading="lazy"
+                >
+                <h3 class="memory-caption">A Little Memory ♡</h3>
+                <p class="memory-note">Kenangan nomor ${i}</p>
+            `;
+
+            const img = card.querySelector("img");
+
+            img.onerror = function () {
+                this.alt = "Foto memories " + i + " tidak ditemukan";
+                this.style.background = "#ffeaf2";
+                this.style.padding = "20px";
+            };
+
+            gallery.appendChild(card);
+        }
+
+        // Memperbesar foto
+        function openPhoto(card) {
+            const image = card.querySelector("img");
+
+            if (!image.complete || image.naturalWidth === 0) {
+                return;
+            }
+
+            document.getElementById("enlargedPhoto").src = image.src;
+            document.getElementById("photoModal").classList.add("active");
+        }
+
+        // Menutup foto
+        function closePhoto() {
+            document.getElementById("photoModal").classList.remove("active");
+        }
+
+        // Menutup foto menggunakan tombol Escape
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") {
+                closePhoto();
+            }
+        });
+    </script>
+
+</body>
+</html>

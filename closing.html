@@ -1,0 +1,841 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027 | Our Little Universe</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body.closing-body {
+    min-height: 100vh;
+    display: block;
+    overflow-x: hidden;
+    padding: 25px 12px;
+    background:
+        radial-gradient(circle at 10% 15%, white 0 3px, transparent 4px),
+        radial-gradient(circle at 90% 30%, white 0 3px, transparent 4px),
+        linear-gradient(135deg, #fff0f6, #ffdce9, #fff5fa);
+    background-size: 65px 65px, 85px 85px, auto;
+}
+
+.closing-container {
+    width: 100%;
+    max-width: 780px;
+    margin: 35px auto;
+}
+
+.closing-section {
+    display: none;
+    width: 100%;
+    padding: 50px 30px;
+    text-align: center;
+    background: rgba(255,255,255,.95);
+    border: 4px solid white;
+    border-radius: 35px;
+    box-shadow: 0 15px 45px rgba(220,100,150,.18);
+    position: relative;
+    overflow: hidden;
+}
+
+.closing-section.active {
+    display: block;
+    animation: sectionEnter .8s ease both;
+}
+
+@keyframes sectionEnter {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.closing-decoration {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.closing-kitty {
+    width: 130px;
+    height: 130px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 20px;
+    filter: drop-shadow(0 5px 8px rgba(220,100,150,.15));
+    animation: kittyFloat 3s ease-in-out infinite;
+}
+
+@keyframes kittyFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+.closing-label {
+    color: #c17b9b;
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.closing-title {
+    color: #d85b91;
+    font-family: Georgia, serif;
+    font-size: clamp(35px, 7vw, 58px);
+    margin-bottom: 25px;
+    line-height: 1.3;
+    text-shadow: 2px 3px 0 #ffe1ed;
+}
+
+.closing-text {
+    color: #987487;
+    font-size: 15px;
+    line-height: 2;
+    max-width: 570px;
+    margin: 0 auto;
+}
+
+.closing-divider {
+    color: #e6a2bd;
+    font-size: 25px;
+    margin: 30px 0;
+}
+
+.closing-quote {
+    color: #b66f91;
+    font-family: Georgia, serif;
+    font-size: clamp(20px, 4vw, 28px);
+    line-height: 1.8;
+    margin: 25px auto;
+}
+
+.closing-signature {
+    color: #c17b9b;
+    font-family: Georgia, serif;
+    font-style: italic;
+    margin-top: 35px;
+    line-height: 1.9;
+}
+
+.closing-button {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 15px 32px;
+    border-radius: 35px;
+    border: none;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    background: linear-gradient(135deg, #f5a5c5, #df78a5);
+    box-shadow: 0 7px 18px rgba(220,100,150,.22);
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.closing-button:hover {
+    transform: translateY(-5px) scale(1.04);
+    box-shadow: 0 12px 25px rgba(220,100,150,.3);
+}
+
+.surprise-message {
+    color: #b66f91;
+    font-family: Georgia, serif;
+    font-size: clamp(22px, 5vw, 32px);
+    line-height: 1.8;
+    max-width: 550px;
+    margin: 30px auto;
+}
+
+.countdown-number {
+    color: #d85b91;
+    font-family: Georgia, serif;
+    font-size: clamp(100px, 25vw, 180px);
+    font-weight: bold;
+    margin: 25px 0;
+    text-shadow: 5px 6px 0 #ffe0ec;
+    animation: countdownPop .85s ease;
+}
+
+@keyframes countdownPop {
+    0% { transform: scale(1.5); opacity: 0; }
+    60% { transform: scale(.9); opacity: 1; }
+    100% { transform: scale(1); }
+}
+
+.countdown-caption {
+    color: #c17b9b;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.video-title {
+    color: #d85b91;
+    font-family: Georgia, serif;
+    font-size: clamp(27px, 5vw, 38px);
+    margin-bottom: 25px;
+}
+
+.video-frame {
+    width: 100%;
+    padding: 10px;
+    background: #fff0f6;
+    border: 3px dashed #efb0c9;
+    border-radius: 22px;
+}
+
+.video-frame video {
+    display: block;
+    width: 100%;
+    max-height: 65vh;
+    background: #2b1823;
+    border-radius: 13px;
+}
+
+.video-note {
+    color: #b66f91;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-top: 20px;
+}
+
+.video-play-button {
+    display: none;
+}
+
+.video-play-button.visible {
+    display: inline-block;
+}
+
+#finalSection {
+    isolation: isolate;
+}
+
+.newyear-title {
+    color: #d85b91;
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 8vw, 65px);
+    line-height: 1.3;
+    margin: 20px 0;
+    text-shadow: 3px 4px 0 #ffe0ec;
+    animation: titleGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+    from { text-shadow: 3px 4px 0 #ffe0ec; }
+    to { text-shadow: 3px 4px 18px #f2a7c4; }
+}
+
+.newyear-year {
+    color: #e4a0ba;
+    font-size: clamp(40px, 9vw, 75px);
+    font-family: Georgia, serif;
+    letter-spacing: 8px;
+}
+
+.final-message {
+    color: #987487;
+    line-height: 2;
+    font-size: 15px;
+    max-width: 570px;
+    margin: 25px auto;
+}
+
+.final-sparkles {
+    font-size: 32px;
+    letter-spacing: 12px;
+    margin: 25px 0;
+}
+
+/* KEMBANG API */
+
+.fireworks-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 5;
+    display: none;
+}
+
+#finalSection.active .fireworks-container {
+    display: block;
+}
+
+.firework {
+    position: absolute;
+    bottom: -20px;
+    left: var(--x);
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #ff8fbd;
+    box-shadow: 0 0 10px #ff8fbd;
+    animation: fireworkLaunch 1s ease-out forwards;
+}
+
+@keyframes fireworkLaunch {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    75% { opacity: 1; }
+    100% {
+        transform: translateY(var(--height));
+        opacity: 0;
+    }
+}
+
+.firework-particle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--color);
+    box-shadow: 0 0 9px var(--color);
+    animation: fireworkExplosion 1.1s ease-out forwards;
+}
+
+@keyframes fireworkExplosion {
+    0% {
+        transform: translate(0,0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--dx),var(--dy)) scale(.15);
+        opacity: 0;
+    }
+}
+
+#finalSection > *:not(.fireworks-container) {
+    position: relative;
+    z-index: 2;
+}
+
+@media(max-width:480px) {
+    body.closing-body {
+        padding: 15px 10px;
+    }
+
+    .closing-section {
+        padding: 38px 18px;
+        border-radius: 27px;
+    }
+
+    .closing-kitty {
+        width: 110px;
+        height: 110px;
+    }
+
+    .closing-text,
+    .final-message {
+        font-size: 14px;
+    }
+
+    .closing-button {
+        padding: 14px 23px;
+        font-size: 13px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .firework,
+    .firework-particle {
+        animation: none !important;
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body class="closing-body">
+
+<button id="musicButton" class="music-button">
+    ▶ Putar Musik 🎵
+</button>
+
+<main class="closing-container">
+
+    <!-- SLIDE 1 -->
+
+    <section class="closing-section active" id="newYearOpening">
+
+        <div class="closing-decoration">🎀 ✨ 🎆</div>
+
+        <img src="assets/decorations/kitty/hello-kitty15.png"
+             class="closing-kitty" alt="Hello Kitty">
+
+        <p class="closing-label">A BRAND NEW CHAPTER</p>
+
+        <h1 class="closing-title">Happy New Year!</h1>
+
+        <div class="newyear-year">2027</div>
+
+        <div class="closing-divider">♡ ───── 🎀 ───── ♡</div>
+
+        <div class="closing-text">
+            <p>Selamat tahun baru, Hilya! ♡</p>
+            <p>
+                Semoga tahun ini membawa banyak kebahagiaan,
+                kesempatan baru, cerita indah, dan hal-hal
+                baik yang pantas kamu dapatkan.
+            </p>
+            <p>
+                Semoga setiap langkahmu dipenuhi
+                dengan keberanian dan harapan baru.
+            </p>
+        </div>
+
+        <button class="closing-button" onclick="goToSurprise()">
+            There's One More Surprise ♡
+        </button>
+
+    </section>
+
+
+    <!-- SLIDE 2 -->
+
+    <section class="closing-section" id="surpriseSection">
+
+        <div class="closing-decoration">🎁 🎀 🧸</div>
+
+        <img src="assets/decorations/kitty/hello-kitty16.png"
+             class="closing-kitty" alt="Hello Kitty">
+
+        <p class="closing-label">WAIT... THERE'S MORE!</p>
+
+        <h1 class="closing-title">One More Surprise!</h1>
+
+        <div class="closing-divider">♡ ───── ✨ ───── ♡</div>
+
+        <p class="surprise-message">
+            Aku ada kejutan lagi untuk kamu,
+            persiapkan diri kamu. ♡
+        </p>
+
+        <p class="closing-text">
+            Jangan ke mana-mana dulu, karena masih ada
+            satu hal kecil yang ingin aku tunjukkan.
+        </p>
+
+        <button class="closing-button" onclick="startCountdown()">
+            I'm Ready! 🎀
+        </button>
+
+    </section>
+
+
+    <!-- SLIDE 3 -->
+
+    <section class="closing-section" id="countdownSection">
+
+        <div class="closing-decoration">🎆 ✨ 🎀</div>
+
+        <p class="closing-label">GET READY!</p>
+
+        <h1 class="closing-title">Something Is Coming...</h1>
+
+        <div class="countdown-number" id="countdownNumber">10</div>
+
+        <p class="countdown-caption">
+            COUNTING DOWN TO YOUR SURPRISE
+        </p>
+
+    </section>
+
+
+    <!-- SLIDE 4 -->
+
+    <section class="closing-section" id="videoSection">
+
+        <div class="closing-decoration">🎬 🎀 💗</div>
+
+        <p class="closing-label">A LITTLE SURPRISE FOR YOU</p>
+
+        <h1 class="video-title">Special Video! ♡</h1>
+
+        <div class="video-frame">
+
+            <video id="surpriseVideo" controls playsinline preload="metadata">
+                <source src="assets/videos/surprise.mp4" type="video/mp4">
+                Browser kamu tidak mendukung pemutaran video.
+            </video>
+
+        </div>
+
+        <p class="video-note" id="videoNote">
+            Enjoy this little surprise! ♡
+        </p>
+
+        <button class="closing-button video-play-button"
+                id="videoPlayButton"
+                onclick="playSurpriseVideo()">
+            Play Surprise Video ▶
+        </button>
+
+    </section>
+
+
+    <!-- SLIDE 5 -->
+
+    <section class="closing-section" id="finalSection">
+
+        <div class="fireworks-container" id="fireworksContainer"></div>
+
+        <div class="final-sparkles">✨ 🎆 ✨</div>
+
+        <img src="assets/decorations/kitty/hello-kitty17.png"
+             class="closing-kitty" alt="Hello Kitty">
+
+        <p class="closing-label">A NEW CHAPTER BEGINS</p>
+
+        <h1 class="newyear-title">Happy New Year!</h1>
+
+        <div class="newyear-year">2027</div>
+
+        <div class="closing-divider">♡ ───── 🌷 ───── ♡</div>
+
+        <div class="final-message">
+
+            <p>Untuk Hilya,</p>
+
+            <p>
+                Terima kasih sudah meluangkan waktu untuk membuka
+                setiap halaman kecil dalam cerita ini.
+            </p>
+
+            <p>
+                Mungkin website ini sederhana, hanya kumpulan
+                tulisan, foto, dan beberapa kenangan.
+                Namun, ada banyak hal yang ingin aku sampaikan
+                melalui setiap bagiannya.
+            </p>
+
+            <p>
+                Aku tidak tahu bagaimana cerita kita akan berjalan
+                ke depannya. Ada banyak hal yang belum kita ketahui,
+                banyak tempat yang belum kita kunjungi,
+                dan banyak cerita yang belum sempat kita buat.
+            </p>
+
+            <p>
+                Tetapi satu hal yang ingin aku sampaikan:
+                aku bersyukur pernah mengenalmu dan memiliki
+                kesempatan untuk mengenalmu lebih jauh.
+            </p>
+
+        </div>
+
+        <div class="closing-divider">♡ ───────── ♡</div>
+
+        <h2 class="closing-quote">
+            "Some stories are worth waiting for,
+            and I hope ours will be one of them."
+        </h2>
+
+        <div class="final-message">
+            <p>
+                Semoga apa pun yang terjadi setelah halaman ini,
+                kita selalu bisa saling menghargai,
+                memahami, dan mengingat hal-hal baik
+                yang pernah kita lalui.
+            </p>
+
+            <p>
+                Semoga tahun 2027 menjadi tahun yang penuh
+                kebahagiaan dan kenangan baru.
+            </p>
+        </div>
+
+        <div class="final-sparkles">🌷 ♡ 🎀 ♡ 🌷</div>
+
+        <div class="closing-signature">
+            With all the sincerity,<br>
+            From someone who is grateful to know you. ♡
+        </div>
+
+        <a href="index.html" class="closing-button">
+            Back to Our Beginning ♡
+        </a>
+
+    </section>
+
+</main>
+
+<!-- MUSIC -->
+<script src="music.js"></script>
+
+<script>
+
+// =====================================
+// PERPINDAHAN SLIDE
+// =====================================
+
+function showSection(sectionId) {
+
+    document.querySelectorAll(".closing-section").forEach(section => {
+        section.classList.remove("active");
+    });
+
+    const selectedSection = document.getElementById(sectionId);
+
+    if (selectedSection) {
+        selectedSection.classList.add("active");
+    }
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+function goToSurprise() {
+    showSection("surpriseSection");
+}
+
+
+// =====================================
+// COUNTDOWN
+// =====================================
+
+let countdownTimer = null;
+
+function startCountdown() {
+
+    showSection("countdownSection");
+
+    let number = 10;
+
+    const numberElement = document.getElementById("countdownNumber");
+
+    numberElement.textContent = number;
+
+    clearInterval(countdownTimer);
+
+    countdownTimer = setInterval(() => {
+
+        number--;
+
+        numberElement.style.animation = "none";
+        void numberElement.offsetWidth;
+        numberElement.style.animation = "countdownPop .85s ease";
+
+        numberElement.textContent = number;
+
+        if (number <= 0) {
+
+            clearInterval(countdownTimer);
+            countdownTimer = null;
+
+            setTimeout(showVideoSection, 700);
+        }
+
+    }, 1000);
+}
+
+
+// =====================================
+// VIDEO
+// =====================================
+
+function showVideoSection() {
+
+    // Hentikan musik latar saat video dimulai
+    if (window.stopBackgroundMusic) {
+        window.stopBackgroundMusic();
+    }
+
+    showSection("videoSection");
+
+    const video = document.getElementById("surpriseVideo");
+    const note = document.getElementById("videoNote");
+    const playButton = document.getElementById("videoPlayButton");
+
+    video.currentTime = 0;
+
+    note.textContent = "Enjoy this little surprise! ♡";
+
+    playButton.classList.remove("visible");
+
+    video.play().catch(() => {
+
+        note.textContent =
+            "Klik tombol di bawah untuk membuka kejutanmu! ♡";
+
+        playButton.classList.add("visible");
+
+    });
+}
+
+
+function playSurpriseVideo() {
+
+    const video = document.getElementById("surpriseVideo");
+
+    video.play().then(() => {
+
+        document.getElementById("videoPlayButton")
+            .classList.remove("visible");
+
+        document.getElementById("videoNote")
+            .textContent = "Enjoy this little surprise! ♡";
+
+    }).catch(() => {
+
+        document.getElementById("videoNote")
+            .textContent = "Coba tekan tombol play pada video.";
+
+    });
+}
+
+
+// =====================================
+// VIDEO SELESAI -> SLIDE TERAKHIR
+// =====================================
+
+const surpriseVideo = document.getElementById("surpriseVideo");
+
+surpriseVideo.addEventListener("ended", function () {
+
+    setTimeout(() => {
+
+        showSection("finalSection");
+
+        startFireworks();
+
+        // Nyalakan kembali musik setelah video selesai
+        if (window.resumeBackgroundMusic) {
+            window.resumeBackgroundMusic();
+        }
+
+    }, 1000);
+
+});
+
+
+// Jika video gagal dimuat
+surpriseVideo.addEventListener("error", function () {
+
+    document.getElementById("videoNote").textContent =
+        "Video belum ditemukan. Pastikan surprise.mp4 berada di folder assets/videos.";
+
+});
+
+
+// =====================================
+// EFEK KEMBANG API
+// =====================================
+
+let fireworksInterval = null;
+
+function createFirework() {
+
+    const container = document.getElementById("fireworksContainer");
+
+    const x = 10 + Math.random() * 80;
+    const height = -(180 + Math.random() * 250);
+
+    const rocket = document.createElement("div");
+
+    rocket.className = "firework";
+
+    rocket.style.setProperty("--x", x + "%");
+    rocket.style.setProperty("--height", height + "px");
+
+    container.appendChild(rocket);
+
+    setTimeout(() => {
+
+        const colors = [
+            "#ff8fbd",
+            "#ffd166",
+            "#ffffff",
+            "#f7a8d8",
+            "#ffb6c1"
+        ];
+
+        const explosionY = window.innerHeight + height;
+
+        for (let i = 0; i < 28; i++) {
+
+            const angle = (Math.PI * 2 * i) / 28;
+            const distance = 45 + Math.random() * 65;
+
+            const particle = document.createElement("div");
+
+            particle.className = "firework-particle";
+
+            particle.style.left = x + "%";
+            particle.style.top = explosionY + "px";
+
+            particle.style.setProperty(
+                "--dx",
+                Math.cos(angle) * distance + "px"
+            );
+
+            particle.style.setProperty(
+                "--dy",
+                Math.sin(angle) * distance + "px"
+            );
+
+            particle.style.setProperty(
+                "--color",
+                colors[Math.floor(Math.random() * colors.length)]
+            );
+
+            container.appendChild(particle);
+
+            setTimeout(() => {
+                particle.remove();
+            }, 1200);
+
+        }
+
+        rocket.remove();
+
+    }, 850);
+}
+
+
+function startFireworks() {
+
+    stopFireworks();
+
+    createFirework();
+
+    fireworksInterval = setInterval(() => {
+        createFirework();
+    }, 650);
+}
+
+
+function stopFireworks() {
+
+    if (fireworksInterval) {
+        clearInterval(fireworksInterval);
+        fireworksInterval = null;
+    }
+
+    document.getElementById("fireworksContainer").innerHTML = "";
+}
+
+
+// =====================================
+// TAMPILKAN SLIDE PERTAMA
+// =====================================
+
+showSection("newYearOpening");
+
+</script>
+
+</body>
+</html>

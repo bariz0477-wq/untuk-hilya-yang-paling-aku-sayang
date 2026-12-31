@@ -1,0 +1,2094 @@
+
+/* ==============================
+   OUR LITTLE UNIVERSE
+   Theme: Soft Pink & Hello Kitty
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Trebuchet MS', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(
+        135deg,
+        #fff0f5,
+        #ffd6e7,
+        #ffeaf2
+    );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+/* MAIN CONTAINER */
+
+.welcome {
+    width: 90%;
+    max-width: 650px;
+    min-height: 500px;
+    padding: 50px 25px;
+
+    background: rgba(255, 255, 255, 0.75);
+    border: 3px solid white;
+    border-radius: 35px;
+
+    box-shadow: 0 15px 40px rgba(220, 100, 150, 0.15);
+
+    text-align: center;
+    position: relative;
+
+    animation: appear 1.2s ease;
+}
+
+/* DECORATIONS */
+
+.decoration {
+    font-size: 65px;
+    margin-bottom: 20px;
+
+    animation: float 3s ease-in-out infinite;
+}
+
+.subtitle {
+    color: #d4779e;
+    font-size: 14px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+/* TITLE */
+
+h1 {
+    color: #d85b91;
+    font-size: clamp(30px, 6vw, 48px);
+    margin-bottom: 20px;
+    text-shadow: 2px 3px 5px #ffd6e7;
+}
+
+.description {
+    color: #9d6680;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+/* HEART */
+
+.heart {
+    color: #ee80ad;
+    font-size: 45px;
+    margin: 15px 0;
+}
+
+h2 {
+    color: #d85b91;
+    margin-bottom: 25px;
+    font-size: 25px;
+}
+
+/* BUTTON */
+
+button {
+    border: none;
+    background: linear-gradient(
+        135deg,
+        #f5a5c5,
+        #e878a8
+    );
+
+    color: white;
+    padding: 16px 30px;
+    border-radius: 50px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+    box-shadow: 0 7px 18px rgba(220, 100, 150, 0.25);
+
+    transition: 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 10px 25px rgba(220, 100, 150, 0.35);
+}
+
+/* FOOTER */
+
+.footer {
+    color: #c28aa3;
+    font-size: 12px;
+    margin-top: 35px;
+}
+
+/* ANIMATIONS */
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+    .welcome {
+        padding: 40px 18px;
+        min-height: auto;
+    }
+
+    .description {
+        font-size: 14px;
+    }
+}
+
+/* =================================
+   THE BEGINNING PAGE
+================================= */
+
+.story-container {
+    width: 90%;
+    max-width: 700px;
+    margin: 50px auto;
+    padding: 45px 30px;
+
+    background: rgba(255, 255, 255, 0.85);
+    border: 3px solid white;
+    border-radius: 30px;
+
+    box-shadow: 0 15px 40px rgba(220, 100, 150, 0.15);
+
+    text-align: center;
+    animation: appear 1s ease;
+}
+
+.story-decoration {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.story-date {
+    display: inline-block;
+    padding: 10px 22px;
+    margin: 15px 0 30px;
+
+    background: #ffe2ee;
+    color: #d85b91;
+    border-radius: 30px;
+    font-size: 14px;
+}
+
+.story-photo {
+    min-height: 230px;
+    padding: 45px 15px;
+
+    background: #fff0f5;
+    border: 2px dashed #efa2c1;
+    border-radius: 20px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    color: #d4779e;
+}
+
+.story-photo span {
+    font-size: 55px;
+    margin-bottom: 12px;
+}
+
+.story-photo p {
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.story-photo small {
+    font-size: 11px;
+}
+
+.story-content {
+    margin: 35px 0;
+    text-align: left;
+}
+
+.story-content h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.story-content p {
+    color: #9d6680;
+    font-size: 15px;
+    line-height: 2;
+    margin-bottom: 18px;
+}
+
+.story-footer {
+    color: #d4779e;
+    margin: 30px 0;
+    line-height: 2;
+}
+
+.story-footer span {
+    font-size: 25px;
+}
+
+.back-button {
+    display: inline-block;
+    padding: 13px 25px;
+
+    background: #f5a5c5;
+    color: white;
+
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.back-button:hover {
+    background: #e878a8;
+    transform: translateY(-3px);
+}
+
+@media (max-width: 480px) {
+    .story-container {
+        padding: 35px 20px;
+    }
+
+    .story-content p {
+        font-size: 14px;
+    }
+}
+
+.memory-gallery {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.memory-gallery h2 {
+    color: #d982ad;
+    margin-bottom: 25px;
+}
+
+.photo-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+}
+
+.photo-gallery img {
+    width: 200px;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 18px;
+    border: 5px solid white;
+    box-shadow: 0 4px 15px #e8b7cc;
+}
+
+/* =================================
+   SCRAPBOOK MEMORY GALLERY
+================================= */
+
+.memory-gallery {
+    padding: 45px 10px;
+    text-align: center;
+}
+
+.memory-gallery h2 {
+    color: #d85b91;
+    margin-bottom: 35px;
+    font-size: 27px;
+}
+
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 520px;
+    margin: auto;
+}
+
+.photo-gallery img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+
+    padding: 8px;
+    background: white;
+
+    border: 2px solid #ffe2ee;
+    border-radius: 12px;
+
+    box-shadow: 0 7px 18px rgba(220, 100, 150, 0.18);
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.photo-gallery img:nth-child(odd) {
+    transform: rotate(-3deg);
+}
+
+.photo-gallery img:nth-child(even) {
+    transform: rotate(3deg);
+}
+
+.photo-gallery img:hover {
+    transform: rotate(0deg) scale(1.05);
+    box-shadow: 0 12px 25px rgba(220, 100, 150, 0.28);
+}
+
+@media (max-width: 480px) {
+    .photo-gallery {
+        gap: 15px;
+    }
+
+    .photo-gallery img {
+        height: 170px;
+    }
+}
+/* DREAMY SCRAPBOOK DECORATIONS */
+
+.welcome {
+    position: relative;
+    overflow: hidden;
+}
+
+.scrap-sticker {
+    position: absolute;
+    z-index: 0;
+    font-size: 35px;
+    opacity: 0.85;
+    pointer-events: none;
+    animation: scrapbookFloat 4s ease-in-out infinite;
+}
+
+.sticker-one {
+    top: 8%;
+    left: 8%;
+    transform: rotate(-15deg);
+}
+
+.sticker-two {
+    top: 25%;
+    right: 9%;
+    color: #f28ab5;
+    font-size: 45px;
+}
+
+.sticker-three {
+    bottom: 25%;
+    left: 10%;
+    font-size: 28px;
+}
+
+.sticker-four {
+    bottom: 10%;
+    right: 12%;
+    transform: rotate(15deg);
+}
+
+.sticker-five {
+    top: 55%;
+    right: 7%;
+    font-size: 42px;
+}
+
+.sticker-six {
+    top: 12%;
+    right: 25%;
+    font-size: 25px;
+}
+
+@keyframes scrapbookFloat {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -12px;
+    }
+}
+/* =================================
+   DREAMY SCRAPBOOK PAPER
+================================= */
+
+.welcome {
+    width: 90%;
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 65px 30px;
+
+    background:
+        radial-gradient(circle at 10% 15%, #fff0f6 2px, transparent 3px),
+        radial-gradient(circle at 85% 80%, #ffe8f1 2px, transparent 3px),
+        #fffafc;
+
+    background-size: 35px 35px;
+
+    border: 8px solid white;
+    border-radius: 25px;
+
+    box-shadow:
+        0 15px 35px rgba(210, 120, 160, 0.18),
+        inset 0 0 20px rgba(255, 210, 230, 0.25);
+}
+
+/* Decorative washi tape */
+
+.welcome::before {
+    content: " ";
+    position: absolute;
+
+    width: 110px;
+    height: 28px;
+
+    top: 12px;
+    left: 50%;
+
+    transform: translateX(-50%) rotate(-4deg);
+
+    background: rgba(255, 190, 215, 0.65);
+    border: 1px dashed #fff;
+
+    border-radius: 5px;
+}
+
+/* Soft scrapbook glow */
+
+.welcome h1 {
+    text-shadow: 2px 3px 5px rgba(216, 91, 145, 0.15);
+}
+
+.welcome button {
+    box-shadow: 0 7px 15px rgba(216, 91, 145, 0.25);
+    transition: 0.3s ease;
+}
+
+.welcome button:hover {
+    transform: translateY(-4px) scale(1.03);
+}
+/* =================================
+   DREAMY ENTRANCE ANIMATION
+================================= */
+
+.welcome {
+    animation: scrapbookAppear 1.2s ease both;
+}
+
+@keyframes scrapbookAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Soft glowing heart */
+
+.welcome .heart {
+    animation: heartGlow 2s ease-in-out infinite;
+}
+
+@keyframes heartGlow {
+    0%, 100% {
+        transform: scale(1);
+        text-shadow: 0 0 5px #ffc1dc;
+    }
+
+    50% {
+        transform: scale(1.15);
+        text-shadow: 0 0 18px #ff8fbd;
+    }
+}
+
+/* Floating decorations */
+
+.scrap-sticker {
+    animation: scrapbookFloat 4s ease-in-out infinite,
+               stickerAppear 1s ease both;
+}
+
+@keyframes stickerAppear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 0.85;
+    }
+}
+
+/* Button breathing effect */
+
+.welcome button {
+    animation: buttonGlow 3s ease-in-out infinite;
+}
+
+@keyframes buttonGlow {
+    0%, 100% {
+        box-shadow: 0 7px 15px rgba(216, 91, 145, 0.20);
+    }
+
+    50% {
+        box-shadow: 0 7px 23px rgba(216, 91, 145, 0.38);
+    }
+}
+
+/* Respect reduced motion preference */
+
+@media (prefers-reduced-motion: reduce) {
+    .welcome,
+    .scrap-sticker,
+    .welcome .heart,
+    .welcome button {
+        animation: none;
+    }
+}
+/* SCRAPBOOK PHOTO CARDS */
+
+.gallery-decoration {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.gallery-subtitle {
+    color: #c98aa7;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    max-width: 550px;
+    margin: auto;
+}
+
+.photo-card {
+    background: white;
+    padding: 10px 10px 18px;
+    border-radius: 8px;
+
+    box-shadow: 0 6px 18px rgba(210, 120, 160, 0.2);
+
+    transition: transform 0.3s ease;
+}
+
+.photo-card:nth-child(odd) {
+    transform: rotate(-3deg);
+}
+
+.photo-card:nth-child(even) {
+    transform: rotate(3deg);
+}
+
+.photo-card:hover {
+    transform: rotate(0deg) translateY(-5px);
+}
+
+.photo-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.photo-card p {
+    color: #d477a0;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+@media (max-width: 480px) {
+    .photo-gallery {
+        gap: 18px;
+    }
+
+    .photo-card img {
+        height: 150px;
+    }
+}
+/* =================================
+   A LETTER FOR YOU
+================================= */
+
+.letter-section {
+    padding: 60px 20px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.letter-section h2 {
+    color: #d85b91;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.letter-decoration {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.letter-subtitle {
+    color: #c98aa7;
+    margin-bottom: 35px;
+}
+
+.envelope-wrapper {
+    max-width: 350px;
+    margin: 30px auto;
+}
+
+.envelope {
+    position: relative;
+    width: 280px;
+    height: 190px;
+    margin: auto;
+    background: transparent;
+    perspective: 900px;
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #f7b9d1;
+    border-radius: 10px;
+    z-index: 1;
+}
+
+.envelope-letter {
+    position: absolute;
+    left: 15px;
+    right: 15px;
+    bottom: 10px;
+    height: 155px;
+    padding: 18px;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: #fffafc;
+    border-radius: 8px;
+    z-index: 2;
+    transition: transform 0.8s ease;
+}
+
+.envelope-letter h3 {
+    color: #d85b91;
+    margin-bottom: 10px;
+}
+
+.envelope-letter p {
+    color: #987487;
+    font-size: 11px;
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+.envelope-letter .letter-signature {
+    color: #d85b91;
+    font-style: italic;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: #f3a9c7;
+    clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+    border-radius: 10px;
+    z-index: 3;
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: #ffd5e5;
+    clip-path: polygon(0 0, 100% 0, 50% 60%);
+    transform-origin: top center;
+    transition: transform 0.7s ease;
+    z-index: 4;
+}
+
+.envelope-heart {
+    position: absolute;
+    top: 75px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: 30px;
+    z-index: 5;
+    transition: opacity 0.3s ease;
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open .envelope-letter {
+    transform: translateY(-115px);
+    z-index: 6;
+    height: 230px;
+    overflow-y: auto;
+}
+
+.envelope.open .envelope-heart {
+    opacity: 0;
+}
+/* Sembunyikan pita ketika surat dibuka */
+.envelope-bow {
+    transition: opacity 0.3s ease;
+}
+
+.envelope.open .envelope-bow {
+    opacity: 0;
+    pointer-events: none;
+}
+.letter-button {
+    margin-top: 35px;
+    padding: 13px 25px;
+    background: #e98ab3;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+    box-shadow: 0 5px 15px #efc0d5;
+}
+
+.letter-hint {
+    color: #c98aa7;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+/* KARTU KEJUTAN RAHASIA */
+
+.surprise-card {
+    position: relative;
+    max-width: 430px;
+    margin: 70px auto 45px;
+    padding: 45px 28px 30px;
+    text-align: center;
+    background: linear-gradient(145deg, #fffafd, #ffeaf3);
+    border: 3px solid white;
+    border-radius: 28px;
+    outline: 2px dashed #efb0cb;
+    outline-offset: 6px;
+    box-shadow: 0 15px 35px rgba(216, 91, 145, 0.17);
+    animation: surpriseFloat 3s ease-in-out infinite;
+}
+
+.surprise-ribbon {
+    position: absolute;
+    top: -17px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-3deg);
+    padding: 9px 22px;
+    white-space: nowrap;
+    background: #e98ab3;
+    color: white;
+    border: 2px solid white;
+    border-radius: 20px;
+    font-size: 12px;
+    box-shadow: 0 4px 10px #d98eae55;
+}
+
+.surprise-icon {
+    font-size: 65px;
+    margin: 12px 0;
+    animation: surpriseWiggle 2.5s ease-in-out infinite;
+}
+
+.surprise-card h2 {
+    color: #d85b91;
+    font-size: 25px;
+    margin: 10px 0;
+}
+
+.surprise-card p {
+    color: #a77c91;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 12px auto 25px;
+    max-width: 310px;
+}
+
+.surprise-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    padding: 15px 27px;
+    background: linear-gradient(135deg, #f39ac0, #dc72a1);
+    color: white;
+    text-decoration: none;
+    border: 3px solid white;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: bold;
+    box-shadow: 0 8px 20px rgba(216, 91, 145, 0.3);
+    transition: 0.3s ease;
+}
+
+.surprise-link:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 12px 25px rgba(216, 91, 145, 0.4);
+}
+
+.surprise-arrow {
+    font-size: 20px;
+    transition: transform 0.3s ease;
+}
+
+.surprise-link:hover .surprise-arrow {
+    transform: translateX(5px);
+}
+
+.surprise-sparkles {
+    color: #e9a1bf;
+    font-size: 19px;
+    letter-spacing: 8px;
+    margin-top: 27px;
+}
+
+@keyframes surpriseFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes surpriseWiggle {
+    0%, 100% {
+        transform: rotate(0deg) scale(1);
+    }
+    25% {
+        transform: rotate(-8deg) scale(1.08);
+    }
+    75% {
+        transform: rotate(8deg) scale(1.08);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .surprise-card,
+    .surprise-icon {
+        animation: none;
+    }
+}
+
+/* TOMBOL PEMUTAR MUSIK */
+
+.music-button {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    z-index: 999;
+
+    padding: 13px 21px;
+    border: 2px solid white;
+    border-radius: 30px;
+
+    background: linear-gradient(
+        135deg,
+        #f7b2d0,
+        #df78a5
+    );
+
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    font-family: inherit;
+
+    cursor: pointer;
+
+    box-shadow: 0 6px 18px rgba(216, 91, 145, 0.25);
+
+    transition: all 0.3s ease;
+}
+
+.music-button:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 10px 22px rgba(216, 91, 145, 0.35);
+}
+
+.music-button:active {
+    transform: scale(0.96);
+}
+
+/* GALERI MOMENTS - FOTO TERAKHIR DI TENGAH */
+
+.photo-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+}
+
+.photo-card {
+    width: min(100%, 280px);
+    text-align: center;
+}
+
+.photo-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* Foto ketiga berada di tengah */
+.photo-card:last-child {
+    margin-left: auto;
+    margin-right: auto;
+}
+```css
+/* =========================================
+   PERBAIKAN GALERI THE BEGINNING
+========================================= */
+
+.beginning-gallery .photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 550px;
+    margin: auto;
+}
+
+.beginning-gallery .photo-card {
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+}
+
+.beginning-gallery .photo-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+@media (max-width: 480px) {
+    .beginning-gallery .photo-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .beginning-gallery .photo-card img {
+        height: 150px;
+    }
+}
+
+/* =========================================
+   GALERI MOMENTS
+========================================= */
+
+.moments-gallery .photo-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+}
+
+.moments-gallery .photo-card {
+    width: min(100%, 280px);
+    text-align: center;
+}
+
+.moments-gallery .photo-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.moments-gallery .photo-card:last-child {
+    margin-left: auto;
+    margin-right: auto;
+}
+```
+
+/* =========================================
+   FINAL FIX - THE BEGINNING PAGE
+========================================= */
+
+/* Posisi halaman */
+body.beginning-page {
+    display: block;
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 25px 0 50px;
+}
+
+/* Kotak utama */
+.beginning-page .story-container {
+    width: min(92%, 700px);
+    margin: 20px auto 40px;
+    padding: 45px 30px;
+    overflow: visible;
+    position: relative;
+}
+
+/* Judul dan bagian atas */
+.beginning-page .story-decoration {
+    margin-top: 5px;
+    font-size: 55px;
+}
+
+.beginning-page .subtitle {
+    margin-bottom: 18px;
+}
+
+.beginning-page h1 {
+    margin-bottom: 20px;
+}
+
+/* Galeri Beginning */
+.beginning-page .beginning-gallery {
+    width: 100%;
+    padding: 40px 0;
+    margin: 30px auto;
+}
+
+.beginning-page .beginning-gallery h2 {
+    margin-bottom: 15px;
+}
+
+.beginning-page .beginning-gallery .gallery-subtitle {
+    margin-bottom: 30px;
+}
+
+/* Tepat dua kolom */
+.beginning-page .beginning-gallery .photo-gallery {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 28px;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    align-items: start;
+}
+
+/* Kartu foto */
+.beginning-page .beginning-gallery .photo-card {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 10px 16px;
+    background: white;
+    border-radius: 10px;
+}
+
+/* Foto tidak melebar */
+.beginning-page .beginning-gallery .photo-card img {
+    display: block;
+    width: 100%;
+    height: 190px;
+    object-fit: contain;
+    background: #fff7fa;
+    padding: 3px;
+    border-radius: 5px;
+}
+
+/* Tulisan foto */
+.beginning-page .beginning-gallery .photo-card p {
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 12px;
+}
+
+/* Jarak kartu kejutan */
+.beginning-page .surprise-card {
+    margin-top: 50px;
+}
+
+/* Tampilan HP */
+@media (max-width: 480px) {
+
+    body.beginning-page {
+        padding: 12px 0 35px;
+    }
+
+    .beginning-page .story-container {
+        width: 94%;
+        padding: 35px 16px;
+        margin: 10px auto 30px;
+    }
+
+    .beginning-page .beginning-gallery {
+        padding: 30px 0;
+    }
+
+    .beginning-page .beginning-gallery .photo-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 15px;
+    }
+
+    .beginning-page .beginning-gallery .photo-card {
+        padding: 7px 7px 12px;
+    }
+
+    .beginning-page .beginning-gallery .photo-card img {
+        height: 145px;
+    }
+
+    .beginning-page .beginning-gallery .photo-card p {
+        font-size: 10px;
+    }
+}
+
+/* =================================
+   FINAL FIX - BEGINNING PAGE
+================================= */
+
+body.beginning-page {
+    display: block;
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 25px 0 50px;
+}
+
+.beginning-page .story-container {
+    width: min(92%, 700px);
+    margin: 20px auto 40px;
+    padding: 45px 30px;
+    overflow: visible;
+    position: relative;
+}
+
+.beginning-page .story-decoration {
+    margin-top: 5px;
+    font-size: 55px;
+}
+
+.beginning-page .subtitle {
+    margin-bottom: 18px;
+}
+
+.beginning-page h1 {
+    margin-bottom: 20px;
+}
+
+/* Galeri foto Beginning */
+.beginning-page .beginning-gallery {
+    width: 100%;
+    padding: 40px 0;
+    margin: 30px auto;
+}
+
+.beginning-page .beginning-gallery h2 {
+    margin-bottom: 15px;
+}
+
+.beginning-page .beginning-gallery .gallery-subtitle {
+    margin-bottom: 30px;
+}
+
+.beginning-page .beginning-gallery .photo-gallery {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 28px;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    align-items: start;
+}
+
+.beginning-page .beginning-gallery .photo-card {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 10px 16px;
+    background: white;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.beginning-page .beginning-gallery .photo-card img {
+    display: block;
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    background: #fff7fa;
+    padding: 3px;
+    border-radius: 5px;
+}
+
+.beginning-page .beginning-gallery .photo-card p {
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 12px;
+}
+
+.beginning-page .surprise-card {
+    margin-top: 50px;
+}
+
+/* Tampilan HP */
+@media (max-width: 480px) {
+    body.beginning-page {
+        padding: 12px 0 35px;
+    }
+
+    .beginning-page .story-container {
+        width: 94%;
+        padding: 35px 16px;
+        margin: 10px auto 30px;
+    }
+
+    .beginning-page .beginning-gallery {
+        padding: 30px 0;
+    }
+
+    .beginning-page .beginning-gallery .photo-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 15px;
+    }
+
+    .beginning-page .beginning-gallery .photo-card {
+        padding: 7px 7px 12px;
+    }
+
+    .beginning-page .beginning-gallery .photo-card img {
+        height: 145px;
+        object-fit: cover;
+    }
+
+    .beginning-page .beginning-gallery .photo-card p {
+        font-size: 10px;
+    }
+}
+
+/* =================================
+   FIX MOMENTS PAGE
+================================= */
+
+body.moments-page {
+    display: block;
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 25px 0 50px;
+}
+
+.moments-page .moments-container {
+    display: block;
+    width: min(92%, 700px);
+    margin: 20px auto 40px;
+    padding: 45px 30px;
+    position: relative;
+    overflow: visible;
+}
+
+.moments-page .story-decoration {
+    margin-top: 5px;
+    font-size: 55px;
+}
+
+.moments-page .subtitle {
+    margin-bottom: 18px;
+}
+
+.moments-page h1 {
+    margin-bottom: 20px;
+}
+
+/* Galeri Moments */
+.moments-page .moments-gallery {
+    width: 100%;
+    padding: 40px 0;
+    margin: 30px auto;
+}
+
+.moments-page .moments-gallery h2 {
+    margin-bottom: 15px;
+}
+
+.moments-page .moments-gallery .gallery-subtitle {
+    margin-bottom: 30px;
+}
+
+.moments-page .moments-gallery .photo-gallery {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 28px;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    align-items: start;
+}
+
+.moments-page .moments-gallery .photo-card {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 10px 16px;
+    background: white;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.moments-page .moments-gallery .photo-card img {
+    display: block;
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    background: #fff7fa;
+    padding: 3px;
+    border-radius: 5px;
+}
+
+.moments-page .moments-gallery .photo-card p {
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 12px;
+}
+
+.moments-page .surprise-card {
+    margin-top: 50px;
+}
+
+/* Tampilan HP */
+@media (max-width: 480px) {
+    body.moments-page {
+        padding: 12px 0 35px;
+    }
+
+    .moments-page .moments-container {
+        width: 94%;
+        padding: 35px 16px;
+        margin: 10px auto 30px;
+    }
+
+    .moments-page .moments-gallery {
+        padding: 30px 0;
+    }
+
+    .moments-page .moments-gallery .photo-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 15px;
+    }
+
+    .moments-page .moments-gallery .photo-card {
+        padding: 7px 7px 12px;
+    }
+
+    .moments-page .moments-gallery .photo-card img {
+        height: 145px;
+        object-fit: cover;
+    }
+
+    .moments-page .moments-gallery .photo-card p {
+        font-size: 10px;
+    }
+}
+
+/* =================================
+   MOMENTS - 3 FOTO SATU BARIS
+================================= */
+
+.moments-page .moments-gallery .photo-gallery {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 20px;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    align-items: start;
+}
+
+.moments-page .moments-gallery .photo-card {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 12px 18px;
+    background: white;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.moments-page .moments-gallery .photo-card img {
+    display: block;
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    padding: 3px;
+    border-radius: 7px;
+}
+
+.moments-page .moments-gallery .photo-card p {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 14px;
+}
+
+/* Tampilan HP tetap satu baris */
+@media (max-width: 480px) {
+    .moments-page .moments-gallery .photo-gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 8px;
+    }
+
+    .moments-page .moments-gallery .photo-card {
+        padding: 5px 5px 10px;
+    }
+
+    .moments-page .moments-gallery .photo-card img {
+        height: 125px;
+    }
+
+    .moments-page .moments-gallery .photo-card p {
+        font-size: 9px;
+        margin-top: 8px;
+    }
+}
+
+/* =================================
+   MOMENTS - SATU KOLOM FOTO BESAR
+================================= */
+
+.moments-page .moments-gallery .photo-gallery {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 35px;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.moments-page .moments-gallery .photo-card {
+    width: 100%;
+    padding: 16px 16px 22px;
+    background: white;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.moments-page .moments-gallery .photo-card img {
+    display: block;
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.moments-page .moments-gallery .photo-card p {
+    font-size: 15px;
+    margin-top: 16px;
+    line-height: 1.5;
+}
+
+/* Tampilan HP */
+@media (max-width: 480px) {
+    .moments-page .moments-gallery .photo-gallery {
+        grid-template-columns: 1fr !important;
+        gap: 25px;
+    }
+
+    .moments-page .moments-gallery .photo-card img {
+        height: 300px;
+    }
+}
+
+/* =========================================
+   OUR LITTLE UNIVERSE - KAWAII DECORATION
+   Tambahan dekorasi tanpa mengubah susunan
+========================================= */
+
+/* Background lebih dreamy */
+body {
+    background:
+        radial-gradient(circle at 10% 15%, rgba(255,255,255,.8) 0 3px, transparent 4px),
+        radial-gradient(circle at 90% 75%, rgba(255,255,255,.7) 0 4px, transparent 5px),
+        linear-gradient(135deg, #fff0f7, #ffd9e9, #fff5fa);
+    background-size: 45px 45px, 65px 65px, cover;
+}
+
+/* Dekorasi pita di sudut layar */
+body::before {
+    content: "🎀";
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    font-size: 38px;
+    z-index: 20;
+    pointer-events: none;
+    animation: kawaiiFloat 4s ease-in-out infinite;
+}
+
+/* Bintang dekoratif */
+body::after {
+    content: "✧";
+    position: fixed;
+    right: 22px;
+    top: 75px;
+    color: #f2a0c4;
+    font-size: 42px;
+    z-index: 20;
+    pointer-events: none;
+    animation: kawaiiSparkle 2s ease-in-out infinite;
+}
+
+/* Kartu utama lebih lembut */
+.welcome,
+.story-container {
+    border: 4px solid rgba(255,255,255,.95);
+    box-shadow:
+        0 15px 40px rgba(220,100,150,.16),
+        0 0 0 5px rgba(255,220,235,.45);
+}
+
+/* Frame foto lebih manis */
+.photo-card {
+    position: relative;
+    border: 2px solid #fff0f6;
+    box-shadow:
+        0 8px 20px rgba(220,100,150,.18),
+        0 0 0 4px white;
+}
+
+/* Pita kecil pada frame foto */
+.photo-card::before {
+    content: "🎀";
+    position: absolute;
+    top: -17px;
+    right: 8px;
+    z-index: 3;
+    font-size: 25px;
+    transform: rotate(12deg);
+    pointer-events: none;
+}
+
+/* Efek foto */
+.photo-card img {
+    transition: transform .35s ease, filter .35s ease;
+}
+
+.photo-card:hover img {
+    transform: scale(1.025);
+    filter: brightness(1.04);
+}
+
+/* Tombol lebih kawaii */
+button,
+.back-button,
+.surprise-link {
+    box-shadow: 0 7px 18px rgba(220,100,150,.25);
+}
+
+button:hover,
+.back-button:hover,
+.surprise-link:hover {
+    filter: brightness(1.06);
+}
+
+/* Animasi dekorasi */
+@keyframes kawaiiFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-8deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(8deg);
+    }
+}
+
+@keyframes kawaiiSparkle {
+    0%, 100% {
+        opacity: .45;
+        transform: scale(.8) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2) rotate(25deg);
+    }
+}
+
+/* HP */
+@media (max-width: 480px) {
+    body::before {
+        top: 8px;
+        left: 8px;
+        font-size: 27px;
+    }
+
+    body::after {
+        top: 45px;
+        right: 10px;
+        font-size: 30px;
+    }
+}
+
+/* Pengguna yang memilih mengurangi animasi */
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    body::after {
+        animation: none;
+    }
+}
+
+/* ==================================
+   BEGINNING - KAWAII SCRAPBOOK
+================================== */
+
+.beginning-decorated {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, #fff8fc, #ffe4f0, #fff5fa);
+    border: 5px solid white;
+    box-shadow: 0 12px 35px rgba(220, 100, 150, .2);
+}
+
+/* Hiasan atas dan bawah */
+.beginning-top-decoration,
+.beginning-bottom-decoration {
+    text-align: center;
+    color: #dc83ad;
+    font-size: 24px;
+    margin: 20px auto;
+    letter-spacing: 5px;
+}
+
+.beginning-bottom-decoration {
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+/* Sambutan kucing */
+.kitty-greeting {
+    width: fit-content;
+    margin: 15px auto 25px;
+    padding: 12px 25px;
+    border: 2px dashed #f3a9c8;
+    border-radius: 25px;
+    background: white;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(220, 100, 150, .12);
+}
+
+.kitty-face {
+    display: block;
+    font-size: 55px;
+}
+
+.kitty-bow {
+    font-size: 25px;
+}
+
+.kitty-greeting p {
+    color: #c76b96;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* Dekorasi melayang */
+.floating-decoration {
+    position: absolute;
+    font-size: 35px;
+    animation: beginningFloat 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.decoration-left {
+    top: 180px;
+    left: 12px;
+}
+
+.decoration-right {
+    top: 260px;
+    right: 12px;
+    animation-delay: 1s;
+}
+
+@keyframes beginningFloat {
+    0%, 100% { transform: translateY(0) rotate(-8deg); }
+    50% { transform: translateY(-12px) rotate(8deg); }
+}
+
+/* Foto utama */
+.decorated-photo {
+    position: relative;
+    border: 4px solid white;
+    border-radius: 20px;
+    box-shadow: 0 8px 22px rgba(220, 100, 150, .18);
+}
+
+.photo-corner-decoration {
+    position: absolute;
+    top: -18px;
+    right: 8px;
+    font-size: 28px;
+}
+
+/* Hiasan bagian cerita */
+.section-decoration {
+    text-align: center;
+    color: #e68bb3;
+    font-size: 24px;
+    margin: 20px 0;
+}
+
+/* Galeri */
+.beginning-gallery {
+    position: relative;
+    padding: 25px 15px;
+    border: 3px dashed #f1a5c5;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, .65);
+    box-shadow: 0 8px 25px rgba(220, 100, 150, .12);
+}
+
+.gallery-kitty {
+    text-align: center;
+    font-size: 42px;
+    margin: 12px 0;
+}
+
+.gallery-bottom-decoration {
+    text-align: center;
+    font-size: 23px;
+    margin-top: 25px;
+}
+
+/* Kartu kejutan */
+.surprise-card {
+    position: relative;
+    border: 3px solid white;
+    box-shadow: 0 10px 28px rgba(220, 100, 150, .2);
+    background: linear-gradient(145deg, #fff7fb, #ffe1ee);
+}
+
+.surprise-kitty {
+    font-size: 40px;
+    margin: 10px auto;
+}
+
+/* Tampilan HP */
+@media (max-width: 480px) {
+    .beginning-top-decoration {
+        font-size: 18px;
+        letter-spacing: 2px;
+    }
+
+    .floating-decoration {
+        font-size: 24px;
+    }
+
+    .decoration-left {
+        left: 5px;
+    }
+
+    .decoration-right {
+        right: 5px;
+    }
+
+    .kitty-face {
+        font-size: 43px;
+    }
+
+    .beginning-gallery {
+        padding: 15px 8px;
+    }
+}
+.hello-kitty-sticker {
+    display: block;
+    width: 150px;
+    height: auto;
+    margin: 0 auto 10px;
+    filter: drop-shadow(0 5px 8px rgba(220, 100, 150, .2));
+    animation: beginningFloat 4s ease-in-out infinite;
+}
+
+@media (max-width: 480px) {
+    .hello-kitty-sticker {
+        width: 115px;
+    }
+}
+
+/* ==================================
+   MOMENTS PAGE - KAWAII PINK THEME
+================================== */
+
+.moments-decorated {
+    position: relative;
+    overflow: hidden;
+    padding-top: 45px;
+    padding-bottom: 35px;
+}
+
+.moments-top-decoration {
+    text-align: center;
+    color: #e77da8;
+    font-size: 25px;
+    letter-spacing: 8px;
+    margin-bottom: 15px;
+}
+
+.moments-kitty {
+    display: block;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 8px rgba(190, 100, 140, 0.18));
+    animation: momentsKittyFloat 3s ease-in-out infinite;
+}
+
+.moments-kitty-top {
+    width: 145px;
+    max-width: 45%;
+    margin: 0 auto 18px;
+}
+
+.moments-kitty-bottom {
+    width: 165px;
+    max-width: 48%;
+    margin: 25px auto 5px;
+}
+
+.moments-floating {
+    position: absolute;
+    color: #ed91b6;
+    pointer-events: none;
+    animation: momentsKittyFloat 4s ease-in-out infinite;
+}
+
+.moments-float-one {
+    top: 220px;
+    left: 5%;
+    font-size: 30px;
+}
+
+.moments-float-two {
+    top: 390px;
+    right: 6%;
+    font-size: 25px;
+}
+
+.moments-float-three {
+    top: 720px;
+    left: 5%;
+    font-size: 25px;
+}
+
+.moments-section-decoration {
+    text-align: center;
+    color: #e78eb2;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.moments-content {
+    position: relative;
+    border: 2px solid #f5c5d9;
+    border-radius: 24px;
+    padding: 30px;
+    background: rgba(255, 248, 252, 0.88);
+    box-shadow: 0 8px 22px rgba(211, 130, 165, 0.12);
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+.moments-content h2 {
+    color: #c75d8b;
+}
+
+.moments-content p {
+    line-height: 1.9;
+}
+
+.moments-footer {
+    color: #c66b94;
+    text-align: center;
+    margin: 28px auto;
+}
+
+.moments-gallery-decorated {
+    position: relative;
+    background: linear-gradient(145deg, #fff7fb, #ffeaf3);
+    border: 2px solid #f3bfd5;
+    border-radius: 28px;
+    padding: 30px 20px;
+    box-shadow: 0 10px 25px rgba(210, 120, 160, 0.14);
+    margin-top: 35px;
+    margin-bottom: 35px;
+}
+
+.moments-gallery-decorated h2 {
+    color: #c75d8b;
+    text-align: center;
+}
+
+.moments-gallery-decorated .gallery-subtitle {
+    text-align: center;
+    color: #a86d88;
+}
+
+.moments-kitty-divider {
+    text-align: center;
+    color: #e58bb0;
+    margin: 22px 0;
+    letter-spacing: 3px;
+}
+
+.moments-photo-gallery {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 35px !important;
+    width: 100%;
+    max-width: 650px;
+    margin: 25px auto;
+}
+
+.moments-photo-card {
+    position: relative;
+    width: 100%;
+    padding: 15px !important;
+    background: #fff !important;
+    border: 2px solid #f3c0d6 !important;
+    border-radius: 20px !important;
+    box-shadow: 0 8px 20px rgba(190, 110, 150, 0.17) !important;
+    overflow: visible !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.moments-photo-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(190, 110, 150, 0.22) !important;
+}
+
+.moments-photo-card img {
+    display: block;
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 13px;
+}
+
+.moments-photo-card p {
+    text-align: center;
+    color: #c56891;
+    font-size: 17px;
+    margin: 15px 0 5px;
+}
+
+.moments-photo-bow {
+    position: absolute;
+    top: -19px;
+    right: 15px;
+    z-index: 2;
+    font-size: 30px;
+    filter: drop-shadow(0 3px 3px rgba(190, 100, 140, 0.2));
+}
+
+.moments-gallery-ending {
+    text-align: center;
+    color: #c66b94;
+    font-style: italic;
+    margin-top: 25px;
+    padding: 12px;
+}
+
+.moments-surprise-card {
+    border: 2px solid #f2bfd5;
+    box-shadow: 0 10px 25px rgba(210, 120, 160, 0.15);
+    border-radius: 25px;
+}
+
+.moments-bottom-decoration {
+    text-align: center;
+    color: #d17ca0;
+    font-size: 14px;
+    line-height: 2;
+    margin-top: 35px;
+}
+
+@keyframes momentsKittyFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+/* RESPONSIVE HP */
+
+@media (max-width: 600px) {
+    .moments-decorated {
+        padding: 25px 14px;
+    }
+
+    .moments-kitty-top {
+        width: 115px;
+    }
+
+    .moments-kitty-bottom {
+        width: 130px;
+    }
+
+    .moments-content {
+        padding: 22px 17px;
+    }
+
+    .moments-gallery-decorated {
+        padding: 25px 12px;
+    }
+
+    .moments-photo-gallery {
+        gap: 28px !important;
+    }
+
+    .moments-photo-card {
+        padding: 10px !important;
+    }
+
+    .moments-photo-card img {
+        height: 300px;
+    }
+
+    .moments-photo-card p {
+        font-size: 15px;
+    }
+
+    .moments-float-one {
+        left: 2%;
+    }
+
+    .moments-float-two {
+        right: 2%;
+    }
+}

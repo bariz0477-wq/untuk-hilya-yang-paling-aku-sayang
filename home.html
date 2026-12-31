@@ -1,0 +1,1082 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Place That Feels Like Home | Our Little Universe</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* =====================================
+   HOME - OUR LITTLE UNIVERSE
+   Kawaii Pink Scrapbook Edition
+===================================== */
+
+.home-page {
+    max-width: 900px;
+    margin: auto;
+    padding: 55px 24px 75px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.home-page * {
+    box-sizing: border-box;
+}
+
+.home-decoration {
+    color: #d875a0;
+    font-size: 27px;
+    letter-spacing: 7px;
+    margin-bottom: 18px;
+}
+
+.home-subtitle {
+    color: #bd7b98;
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    margin-bottom: 12px;
+}
+
+.home-title {
+    color: #d85b91;
+    font-size: clamp(30px, 6vw, 47px);
+    line-height: 1.25;
+    margin: 12px 0;
+}
+
+.home-date {
+    color: #b77c99;
+    font-size: 13px;
+    margin-bottom: 28px;
+}
+
+.home-kitty {
+    display: block;
+    width: 145px;
+    max-width: 42%;
+    margin: 0 auto 20px;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 9px #d98eae44);
+    animation: homeFloat 4s ease-in-out infinite;
+}
+
+.home-kitty-small {
+    width: 125px;
+    margin: 20px auto;
+}
+
+.home-divider {
+    color: #e59abb;
+    letter-spacing: 5px;
+    margin: 28px auto;
+}
+
+.home-intro {
+    background: linear-gradient(145deg, #fffafd, #fff0f6);
+    border: 2px solid #f4c6d9;
+    border-radius: 26px;
+    padding: 32px;
+    text-align: left;
+    box-shadow: 0 10px 28px #d98eae22;
+    position: relative;
+    margin: 32px 0;
+}
+
+.home-intro::before {
+    content: "🎀";
+    position: absolute;
+    top: -20px;
+    right: 20px;
+    font-size: 30px;
+}
+
+.home-intro h2,
+.home-card h2 {
+    text-align: center;
+    color: #d85b91;
+    font-size: 22px;
+    margin: 0 0 23px;
+}
+
+.home-intro p,
+.home-card p {
+    color: #876879;
+    font-size: 15px;
+    line-height: 1.95;
+    margin-bottom: 16px;
+}
+
+.home-section-label {
+    color: #cf7b9e;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+/* POLAROID */
+
+.home-photo-wrap {
+    width: min(100%, 390px);
+    margin: 48px auto;
+    position: relative;
+}
+
+.home-photo {
+    background: white;
+    border: 2px solid #f3c5d8;
+    padding: 13px 13px 22px;
+    border-radius: 8px;
+    box-shadow: 0 12px 27px #d98eae33;
+    transform: rotate(-2deg);
+    position: relative;
+}
+
+.home-photo img {
+    display: block;
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.home-photo p {
+    color: #b77c99;
+    font-size: 13px;
+    margin: 15px 0 0;
+}
+
+.home-photo-bow {
+    position: absolute;
+    top: -23px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 34px;
+    z-index: 2;
+}
+
+.home-photo-note {
+    position: absolute;
+    bottom: -18px;
+    right: -12px;
+    background: #ffe5f0;
+    color: #bd6c91;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 12px;
+    transform: rotate(5deg);
+    box-shadow: 0 4px 10px #d98eae22;
+}
+
+/* MEMORY CARDS */
+
+.home-card {
+    position: relative;
+    background: #fffafd;
+    border: 2px solid #f4c6d9;
+    border-radius: 25px;
+    padding: 30px;
+    text-align: left;
+    margin: 35px 0;
+    box-shadow: 0 9px 24px #d98eae1f;
+}
+
+.home-card::before {
+    content: "✧";
+    position: absolute;
+    top: 12px;
+    right: 17px;
+    font-size: 22px;
+    color: #e6a0bd;
+}
+
+.home-card h2 {
+    text-align: center;
+}
+
+.home-card p {
+    margin-bottom: 16px;
+}
+
+.home-card-decoration {
+    text-align: center;
+    font-size: 21px;
+    color: #e69aba;
+    margin-bottom: 13px;
+}
+
+/* MEMORY STORY */
+
+.home-memory-card {
+    background: linear-gradient(145deg, #fff5fa, #fffafd);
+    border: 2px solid #f2bfd5;
+    border-radius: 25px;
+    padding: 30px;
+    margin: 42px 0;
+    box-shadow: 0 10px 26px #d98eae20;
+    text-align: left;
+    position: relative;
+}
+
+.home-memory-card::after {
+    content: "♡";
+    position: absolute;
+    bottom: 12px;
+    right: 18px;
+    color: #e7a0bd;
+    font-size: 24px;
+}
+
+.home-memory-label {
+    text-align: center;
+    color: #cf7b9e;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.home-memory-card h2 {
+    color: #d85b91;
+    font-size: 23px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.home-memory-card p {
+    color: #876879;
+    font-size: 14px;
+    line-height: 1.95;
+    margin-bottom: 15px;
+}
+
+.home-memory-date {
+    text-align: center;
+    color: #bd7b98 !important;
+    font-size: 12px !important;
+    font-style: italic;
+}
+
+.home-memory-ending {
+    text-align: center;
+    color: #d36f9c;
+    font-style: italic;
+    border-top: 1px dashed #eab4ca;
+    padding-top: 18px;
+    margin-top: 22px;
+    line-height: 1.8;
+}
+
+/* LITTLE DETAILS */
+
+.home-detail-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 13px;
+    margin-top: 20px;
+}
+
+.home-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 17px;
+    background: white;
+    border: 1px solid #f3d0df;
+    border-radius: 17px;
+}
+
+.home-detail-icon {
+    font-size: 27px;
+    min-width: 32px;
+}
+
+.home-detail h3 {
+    color: #c96b94;
+    font-size: 15px;
+    margin: 0 0 7px;
+}
+
+.home-detail p {
+    font-size: 13px;
+    margin: 0;
+}
+
+/* THREE THINGS */
+
+.home-three-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+    margin-top: 22px;
+}
+
+.home-three-item {
+    background: white;
+    border: 1px solid #f2cddd;
+    border-radius: 18px;
+    padding: 19px 12px;
+    text-align: center;
+}
+
+.home-three-item span {
+    color: #e18caf;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.home-three-item h3 {
+    color: #c96b94;
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+.home-three-item p {
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* QUOTE */
+
+.home-highlight {
+    background: linear-gradient(135deg, #ffe8f2, #fff5fa);
+    border: 2px dashed #edb0ca;
+    border-radius: 24px;
+    padding: 32px 23px;
+    margin: 42px 0;
+    color: #d85b91;
+    font-size: 20px;
+    line-height: 1.8;
+    font-style: italic;
+    box-shadow: 0 8px 20px #d98eae22;
+}
+
+.home-highlight span {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-top: 12px;
+    font-style: normal;
+}
+
+/* ENVELOPE */
+
+.home-envelope-section {
+    text-align: center;
+}
+
+.home-letter {
+    margin-top: 20px;
+    border: 2px solid #f2bfd5;
+    border-radius: 20px;
+    background: white;
+    overflow: hidden;
+}
+
+.home-letter summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 22px 12px;
+    color: #c85f8e;
+    font-weight: bold;
+}
+
+.home-letter summary::-webkit-details-marker {
+    display: none;
+}
+
+.home-envelope-icon {
+    font-size: 29px;
+}
+
+.home-letter-content {
+    background: #fff4f9;
+    border-top: 1px dashed #eab4ca;
+    padding: 24px;
+    text-align: left;
+    animation: homeOpen 0.4s ease;
+}
+
+.home-letter-content h3 {
+    text-align: center;
+    color: #d85b91;
+    margin-bottom: 17px;
+}
+
+.home-letter-content p {
+    color: #876879;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.home-letter-sign {
+    text-align: right;
+    color: #d36f9c !important;
+    font-style: italic;
+}
+
+/* WISH */
+
+.home-wish {
+    text-align: center;
+    background: linear-gradient(145deg, #fff0f6, #fffafd);
+}
+
+/* ENDING */
+
+.home-ending {
+    max-width: 620px;
+    margin: 40px auto;
+    color: #bd7b98;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.home-ending span {
+    display: block;
+    font-size: 23px;
+    margin-top: 17px;
+}
+
+/* SURPRISE CARD */
+
+.home-page .surprise-card {
+    margin-top: 45px;
+    border: 2px solid #f2bfd5;
+    box-shadow: 0 10px 25px #d98eae22;
+}
+
+/* NAVIGATION */
+
+.home-back {
+    display: block;
+    margin-top: 35px;
+    color: #c66e98;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.home-bottom-decoration {
+    color: #d17ca0;
+    font-size: 13px;
+    line-height: 2;
+    margin-top: 35px;
+}
+
+/* FLOATING DECORATIONS */
+
+.home-floating {
+    position: absolute;
+    pointer-events: none;
+    color: #e69aba;
+    animation: homeFloat 4s ease-in-out infinite;
+}
+
+.home-floating-one {
+    top: 370px;
+    left: 3%;
+    font-size: 27px;
+}
+
+.home-floating-two {
+    top: 780px;
+    right: 4%;
+    font-size: 25px;
+}
+
+.home-floating-three {
+    top: 1450px;
+    left: 3%;
+    font-size: 25px;
+}
+
+@keyframes homeFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+@keyframes homeOpen {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .home-page {
+        padding: 35px 15px 60px;
+    }
+
+    .home-intro,
+    .home-card,
+    .home-memory-card {
+        padding: 23px 18px;
+    }
+
+    .home-intro p,
+    .home-card p,
+    .home-memory-card p {
+        font-size: 14px;
+    }
+
+    .home-kitty {
+        width: 115px;
+    }
+
+    .home-kitty-small {
+        width: 105px;
+    }
+
+    .home-photo img {
+        height: 300px;
+    }
+
+    .home-three-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-three-item {
+        padding: 19px;
+    }
+
+    .home-three-item p {
+        font-size: 13px;
+    }
+
+    .home-highlight {
+        font-size: 17px;
+        padding: 25px 16px;
+    }
+
+    .home-floating-one {
+        left: 1%;
+    }
+
+    .home-floating-two {
+        right: 1%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-kitty,
+    .home-floating {
+        animation: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<button id="musicButton" class="music-button">
+    ▶ Putar Musik 🎵
+</button>
+
+<main class="home-page">
+
+    <!-- PEMBUKA -->
+    <div class="home-decoration">🎀 ✧ 💗 ✧ 🎀</div>
+
+    <img
+        src="assets/decorations/kitty/hello-kitty5.png"
+        alt="Hello Kitty"
+        class="home-kitty"
+    >
+
+    <p class="home-subtitle">
+        CHAPTER 04 — A LITTLE PLACE IN MY HEART
+    </p>
+
+    <h1 class="home-title">
+        A Place That Feels Like Home
+    </h1>
+
+    <p class="home-date">
+        Some people make ordinary moments feel special ♡
+    </p>
+
+    <div class="home-divider">✧ ───── ♡ ───── ✧</div>
+
+    <!-- CERITA PEMBUKA -->
+    <section class="home-intro">
+
+        <div class="home-section-label">A LITTLE STORY ABOUT YOU</div>
+
+        <h2>Ada Sesuatu Tentangmu ♡</h2>
+
+        <p>
+            Dari semua hal yang sudah kita lalui,
+            ada satu hal yang mungkin belum pernah
+            benar-benar aku ceritakan kepadamu.
+        </p>
+
+        <p>
+            Aku suka bagaimana kamu memperlakukanku.
+            Bagaimana hal-hal sederhana yang kamu lakukan
+            terkadang bisa membuat hariku terasa lebih baik.
+        </p>
+
+        <p>
+            Aku tidak tahu apakah kamu menyadarinya,
+            tetapi kehadiranmu sering kali memberikan
+            rasa nyaman yang sulit aku jelaskan.
+        </p>
+
+        <p>
+            Bersamamu, aku tidak merasa harus selalu
+            menjadi seseorang yang sempurna.
+            Aku bisa bercerita, tertawa, dan menjadi
+            diriku sendiri.
+        </p>
+
+    </section>
+
+    <!-- FOTO -->
+    <div class="home-photo-wrap">
+
+        <div class="home-photo-bow">🎀</div>
+
+        <div class="home-photo">
+
+            <img
+                src="./assets/photos/home1.jpg"
+                alt="Kenangan yang berarti"
+            >
+
+            <p>♡ A little moment, a beautiful feeling</p>
+
+        </div>
+
+        <div class="home-photo-note">
+            one of my favorites ♡
+        </div>
+
+    </div>
+
+    <div class="home-divider">🌷 ✧ 🌷</div>
+
+    <!-- KENANGAN BUKBER -->
+    <section class="home-memory-card">
+
+        <div class="home-memory-label">
+            ♡ A MEMORY TO KEEP ♡
+        </div>
+
+        <h2>Our Awkward Little Beginning</h2>
+
+        <p class="home-memory-date">
+            Ramadan Evening • Alumni SMP Iftar
+        </p>
+
+        <p>
+            Masih ingat nggak waktu bukber alumni SMP dulu?
+            Rasanya lucu kalau mengingat bagaimana awalnya
+            kita bertemu.
+        </p>
+
+        <p>
+            Saat itu kita masih sama-sama canggung.
+            Mau memulai percakapan saja rasanya susah sekali,
+            seolah-olah kehabisan kata-kata setiap kali berhadapan.
+        </p>
+
+        <p>
+            Bahkan ketika foto berdua, kita masih memberikan
+            sedikit jarak. Belum benar-benar berani untuk terlihat
+            dekat, apalagi menggenggam tangan dalam waktu yang lama.
+        </p>
+
+        <p>
+            Kalau dipikir sekarang, mungkin itu salah satu momen
+            paling konyol yang pernah kita alami. Dua orang yang
+            sebenarnya ingin dekat, tetapi masih sibuk menahan malu.
+        </p>
+
+        <p>
+            Namun, justru bagian itulah yang membuat kenangan
+            itu terasa begitu berharga.
+        </p>
+
+        <p>
+            Sekarang, ketika mengingatnya kembali, aku bisa
+            tersenyum sendiri. Ternyata ada masa ketika hal
+            sesederhana duduk berdekatan dan saling menatap
+            saja terasa begitu sulit.
+        </p>
+
+        <div class="home-memory-ending">
+            And look how far this little story has come... ♡
+        </div>
+
+    </section>
+
+    <!-- DETAIL KECIL -->
+    <section class="home-memory-card">
+
+        <div class="home-memory-label">
+            🎀 LITTLE DETAILS
+        </div>
+
+        <h2>Little Things I Remember</h2>
+
+        <p>
+            Terkadang, bukan hal-hal besar yang paling melekat
+            dalam ingatan. Justru hal kecil yang mungkin terlihat
+            biasa saja bisa menjadi sesuatu yang ingin terus dikenang.
+        </p>
+
+        <div class="home-detail-list">
+
+            <div class="home-detail">
+                <span class="home-detail-icon">🌷</span>
+                <div>
+                    <h3>The First Awkward Conversation</h3>
+                    <p>
+                        Percakapan yang mungkin tidak terlalu panjang,
+                        tetapi menjadi bagian dari awal cerita kita.
+                    </p>
+                </div>
+            </div>
+
+            <div class="home-detail">
+                <span class="home-detail-icon">📸</span>
+                <div>
+                    <h3>That One Photo</h3>
+                    <p>
+                        Foto berdua yang sekarang mungkin terlihat lucu
+                        karena kita masih sama-sama malu.
+                    </p>
+                </div>
+            </div>
+
+            <div class="home-detail">
+                <span class="home-detail-icon">♡</span>
+                <div>
+                    <h3>The Little Moments</h3>
+                    <p>
+                        Hal-hal sederhana yang perlahan membuat
+                        sebuah pertemuan menjadi kenangan.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CERITA PERTEMUAN -->
+    <section class="home-card">
+
+        <div class="home-card-decoration">🎀 ✧ 🎀</div>
+
+        <h2>Lebih dari Sekadar Pertemuan ♡</h2>
+
+        <p>
+            Mungkin kita tidak selalu punya banyak waktu
+            untuk bersama. Ada jarak, kesibukan, dan
+            berbagai hal yang terkadang membuat kita
+            harus menunggu.
+        </p>
+
+        <p>
+            Namun, setiap kali kita bertemu,
+            aku selalu merasa bahwa waktu yang singkat
+            itu tetap memiliki arti yang besar.
+        </p>
+
+        <p>
+            Aku menghargai caramu hadir dalam ceritaku.
+            Bukan karena kamu harus melakukan sesuatu
+            yang luar biasa, tetapi karena hal-hal
+            sederhana darimu sudah begitu berarti.
+        </p>
+
+    </section>
+
+    <!-- THREE THINGS -->
+    <section class="home-memory-card">
+
+        <div class="home-memory-label">
+            ♡ THREE LITTLE THINGS ♡
+        </div>
+
+        <h2>Three Little Things About You</h2>
+
+        <div class="home-three-grid">
+
+            <div class="home-three-item">
+                <span>01</span>
+                <h3>Your Presence</h3>
+                <p>
+                    Kehadiranmu bisa membuat hari yang biasa
+                    terasa sedikit lebih menyenangkan.
+                </p>
+            </div>
+
+            <div class="home-three-item">
+                <span>02</span>
+                <h3>Your Little Attention</h3>
+                <p>
+                    Perhatian sederhana yang mungkin tidak
+                    selalu kamu sadari, tetapi tetap aku hargai.
+                </p>
+            </div>
+
+            <div class="home-three-item">
+                <span>03</span>
+                <h3>Simply Being You</h3>
+                <p>
+                    Aku menghargai dirimu apa adanya,
+                    tanpa harus menjadi seseorang yang berbeda.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- QUOTE -->
+    <div class="home-highlight">
+
+        "Somewhere along the way,
+        you started to feel like home." ♡
+
+        <span>A LITTLE THOUGHT FROM ME</span>
+
+    </div>
+
+    <img
+        src="assets/decorations/kitty/hello-kitty6.png"
+        alt="Hello Kitty with teddy bear"
+        class="home-kitty home-kitty-small"
+    >
+
+    <!-- PESAN KECIL -->
+    <section class="home-memory-card">
+
+        <div class="home-memory-label">
+            💌 A LITTLE REMINDER
+        </div>
+
+        <h2>If You Ever Wonder...</h2>
+
+        <p>
+            Kalau suatu saat kamu bertanya-tanya apakah
+            kehadiranmu benar-benar berarti, aku ingin kamu
+            tahu bahwa jawabannya adalah iya.
+        </p>
+
+        <p>
+            Kamu mungkin tidak selalu menyadari pengaruh
+            dari hal-hal kecil yang kamu lakukan. Namun,
+            beberapa di antaranya menjadi bagian dari
+            kenangan yang ingin aku simpan.
+        </p>
+
+        <p>
+            Aku tidak berharap semuanya selalu sempurna.
+            Aku hanya berharap kita bisa terus belajar
+            memahami satu sama lain dan menghargai
+            setiap proses yang kita jalani.
+        </p>
+
+        <div class="home-memory-ending">
+            You matter more than you think. ♡
+        </div>
+
+    </section>
+
+    <!-- TEMPAT UNTUK PULANG -->
+    <section class="home-card">
+
+        <div class="home-card-decoration">🌸 ♡ 🌸</div>
+
+        <h2>Tempatku untuk Pulang 🎀</h2>
+
+        <p>
+            Ada banyak tempat yang bisa kita datangi,
+            banyak hal yang bisa kita lakukan,
+            dan banyak cerita yang mungkin akan kita temui.
+        </p>
+
+        <p>
+            Tetapi ada satu perasaan yang ingin
+            terus aku jaga: perasaan nyaman ketika
+            bisa berbagi cerita denganmu.
+        </p>
+
+        <p>
+            Jika suatu hari nanti perjalanan kita
+            menjadi lebih panjang, aku berharap
+            kita bisa terus menjadi tempat yang baik
+            untuk saling bercerita dan saling memahami.
+        </p>
+
+    </section>
+
+    <!-- AMPL0P INTERAKTIF -->
+    <section class="home-memory-card home-envelope-section">
+
+        <div class="home-memory-label">
+            🎀 A LITTLE SURPRISE
+        </div>
+
+        <h2>Open When You Need a Smile</h2>
+
+        <p>
+            Ada satu pesan kecil yang ingin aku titipkan.
+            Buka amplop ini kapan pun kamu ingin membaca
+            sesuatu yang sederhana.
+        </p>
+
+        <details class="home-letter">
+
+            <summary>
+                <span class="home-envelope-icon">💌</span>
+                <span>Open this little letter</span>
+                <span>♡</span>
+            </summary>
+
+            <div class="home-letter-content">
+
+                <h3>Dear You, ♡</h3>
+
+                <p>
+                    Jangan lupa bahwa kamu sudah melalui
+                    banyak hal sampai hari ini.
+                </p>
+
+                <p>
+                    Semoga selalu ada alasan untuk tersenyum,
+                    selalu ada hal baik yang datang,
+                    dan selalu ada orang-orang yang membuatmu
+                    merasa dihargai.
+                </p>
+
+                <p>
+                    Terima kasih sudah menjadi bagian
+                    dari cerita kecil ini.
+                </p>
+
+                <p class="home-letter-sign">
+                    A little reminder from me ♡
+                </p>
+
+            </div>
+
+        </details>
+
+    </section>
+
+    <!-- HARAPAN -->
+    <section class="home-memory-card home-wish">
+
+        <div class="home-memory-label">
+            ✨ FOR THE DAYS AHEAD
+        </div>
+
+        <h2>A Little Wish for Us</h2>
+
+        <p>
+            Aku tidak tahu seperti apa perjalanan kita
+            selanjutnya. Mungkin akan ada banyak cerita baru,
+            kesempatan untuk bertemu lagi, dan pengalaman
+            yang belum pernah kita bayangkan.
+        </p>
+
+        <p>
+            Aku berharap kita tidak hanya pandai menikmati
+            hari-hari menyenangkan, tetapi juga bisa saling
+            memahami ketika keadaan tidak selalu mudah.
+        </p>
+
+        <p>
+            Semoga kita selalu punya alasan untuk bersyukur,
+            kesempatan untuk bertumbuh, dan kenangan baru
+            yang suatu hari nanti bisa kita ceritakan kembali.
+        </p>
+
+        <div class="home-memory-ending">
+            Here's to more little moments together. ♡
+        </div>
+
+    </section>
+
+    <!-- PENUTUP -->
+    <img
+        src="assets/decorations/kitty/hello-kitty7.png"
+        alt="Hello Kitty"
+        class="home-kitty"
+    >
+
+    <div class="home-ending">
+
+        <p>
+            Terima kasih karena sudah membuat beberapa
+            bagian dari perjalanan ini terasa begitu hangat.
+        </p>
+
+        <p>
+            Dan sebenarnya, masih ada beberapa hal
+            yang belum sempat aku sampaikan...
+        </p>
+
+        <span>♡ ✧ ♡ ✧ ♡</span>
+
+    </div>
+
+    <!-- MENU SELANJUTNYA -->
+    <div class="surprise-card">
+
+        <div class="surprise-ribbon">
+            🎀 The story continues 🎀
+        </div>
+
+        <div class="surprise-icon">💌</div>
+
+        <h2>Things I Never Said</h2>
+
+        <p>
+            Ada beberapa hal yang selama ini
+            kusimpan dalam hati. Mungkin sekarang
+            adalah waktu yang tepat untuk menceritakannya.
+        </p>
+
+        <a href="things.html" class="surprise-link">
+            <span>Read My Thoughts ♡</span>
+            <span class="surprise-arrow">➜</span>
+        </a>
+
+        <div class="surprise-sparkles">✦ ♡ ✧ ♡ ✦</div>
+
+    </div>
+
+    <a href="moments.html" class="home-back">
+        ← Kembali ke Moments Worth Waiting For
+    </a>
+
+    <div class="home-bottom-decoration">
+        Made with love and little memories ♡
+        <br>
+        🎀 ✧ 🌸 ✧ 🎀
+    </div>
+
+</main>
+
+<script src="music.js"></script>
+
+</body>
+</html>

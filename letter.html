@@ -1,0 +1,583 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Surat Kejutan | Our Little Universe</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background:
+                radial-gradient(circle, #ffffff 2px, transparent 3px),
+                linear-gradient(135deg, #fff0f6, #ffe0ed, #fff7fa);
+            background-size: 35px 35px, cover;
+        }
+
+        .surprise-page {
+            min-height: 100vh;
+            padding: 45px 20px 65px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* DEKORASI SUDUT */
+
+        .corner-decoration {
+            position: absolute;
+            font-size: 38px;
+            pointer-events: none;
+            animation: floatDecoration 4s ease-in-out infinite;
+        }
+
+        .corner-left {
+            top: 25px;
+            left: 20px;
+        }
+
+        .corner-right {
+            top: 25px;
+            right: 20px;
+            animation-delay: 1s;
+        }
+
+        .side-decoration {
+            position: absolute;
+            font-size: 27px;
+            pointer-events: none;
+            animation: floatDecoration 4s ease-in-out infinite;
+        }
+
+        .side-left {
+            top: 48%;
+            left: 15px;
+        }
+
+        .side-right {
+            top: 55%;
+            right: 15px;
+            animation-delay: 1.5s;
+        }
+
+        .top-decoration {
+            font-size: 30px;
+            margin-bottom: 12px;
+            animation: floatDecoration 3s ease-in-out infinite;
+        }
+
+        .surprise-title {
+            color: #d85b91;
+            font-size: 32px;
+            margin-bottom: 10px;
+            text-shadow: 2px 3px 0 white;
+        }
+
+        .surprise-subtitle {
+            color: #b77c99;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        /* HELLO KITTY */
+
+        .letter-kitty {
+            width: 145px;
+            height: auto;
+            margin: 5px auto 15px;
+            filter: drop-shadow(0 7px 10px #d98eae55);
+            animation: floatDecoration 4s ease-in-out infinite;
+        }
+
+        /* AMPLOP */
+
+        .envelope-wrapper {
+            position: relative;
+            margin: 20px auto 40px;
+            padding: 15px;
+        }
+
+        .envelope {
+            width: 290px;
+            height: 195px;
+            position: relative;
+            background: #f4a9c7;
+            border-radius: 10px;
+            box-shadow:
+                0 18px 35px #d98eae55,
+                0 0 0 7px white,
+                0 0 0 11px #f8c6da;
+            perspective: 900px;
+        }
+
+        .envelope-back {
+            position: absolute;
+            inset: 0;
+            background: #f4a9c7;
+            border-radius: 10px;
+            z-index: 1;
+        }
+
+        .letter-paper {
+            position: absolute;
+            width: 90%;
+            height: 165px;
+            left: 5%;
+            bottom: 5px;
+            padding: 18px;
+            background:
+                linear-gradient(#fffdfd, #fff8fb);
+            border: 2px solid #ffe0ed;
+            border-radius: 9px;
+            z-index: 2;
+            overflow: hidden;
+            transition: transform 1s ease, height 1s ease;
+            text-align: left;
+        }
+
+        .letter-paper h2 {
+            color: #d85b91;
+            font-size: 20px;
+            text-align: center;
+            margin: 5px 0 15px;
+        }
+
+        .letter-paper p {
+            color: #876879;
+            font-size: 12px;
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        .letter-signature {
+            color: #d85b91 !important;
+            font-style: italic;
+            text-align: right;
+            font-weight: 600;
+        }
+
+        .envelope-front {
+            position: absolute;
+            inset: 0;
+            background: #ed9fbe;
+            clip-path: polygon(
+                0 0,
+                50% 60%,
+                100% 0,
+                100% 100%,
+                0 100%
+            );
+            border-radius: 10px;
+            z-index: 3;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            inset: 0;
+            background: #ffd5e5;
+            clip-path: polygon(0 0, 100% 0, 50% 60%);
+            transform-origin: top center;
+            transition: transform 0.8s ease;
+            z-index: 4;
+        }
+
+        .envelope-heart {
+            position: absolute;
+            top: 78px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 35px;
+            z-index: 5;
+        }
+
+        .envelope-bow {
+            position: absolute;
+            top: -27px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 34px;
+            z-index: 8;
+        }
+
+        /* AMPLOP TERBUKA */
+
+        .envelope.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope.open .letter-paper {
+            transform: translateY(-125px);
+            height: 350px;
+            overflow-y: auto;
+            z-index: 6;
+        }
+
+        .envelope.open .envelope-heart {
+            opacity: 0;
+        }
+
+        /* TOMBOL */
+
+        .open-button,
+        .continue-button {
+            border: 3px solid white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #f39ac0, #dc72a1);
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 8px 20px #d98eae66;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .open-button:hover,
+        .continue-button:hover {
+            transform: translateY(-5px) scale(1.05);
+        }
+
+        .surprise-hint {
+            color: #bd85a0;
+            font-size: 13px;
+            margin-top: 20px;
+        }
+
+        .continue-button {
+            display: none;
+            margin-top: 25px;
+            font-size: 14px;
+        }
+
+        .back-link {
+            margin-top: 45px;
+            color: #c66e98;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        /* MUSIK */
+
+        .music-button {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            z-index: 999;
+            padding: 13px 21px;
+            border: 2px solid white;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #f7b2d0, #df78a5);
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
+            font-family: inherit;
+            cursor: pointer;
+            box-shadow: 0 6px 18px #d85b9144;
+            transition: all 0.3s ease;
+        }
+
+        .music-button:hover {
+            transform: translateY(-4px) scale(1.04);
+        }
+
+        /* CONFETTI */
+
+        .confetti {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 10px;
+            height: 15px;
+            z-index: 20;
+            pointer-events: none;
+            animation: confettiBurst 1.8s ease-out forwards;
+        }
+
+        @keyframes confettiBurst {
+            0% {
+                transform: translate(0, 0) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform:
+                    translate(var(--x), var(--y))
+                    rotate(var(--rotation))
+                    scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        @keyframes floatDecoration {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* HP */
+
+        @media (max-width: 400px) {
+            .surprise-title {
+                font-size: 26px;
+            }
+
+            .envelope {
+                width: 260px;
+            }
+
+            .letter-kitty {
+                width: 115px;
+            }
+
+            .corner-decoration {
+                font-size: 26px;
+            }
+
+            .side-decoration {
+                font-size: 20px;
+            }
+
+            .music-button {
+                bottom: 14px;
+                right: 14px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <button id="musicButton" class="music-button">
+        ▶ Putar Musik 🎵
+    </button>
+
+    <main class="surprise-page">
+
+        <!-- HIASAN SUDUT -->
+        <div class="corner-decoration corner-left">🎀</div>
+        <div class="corner-decoration corner-right">🌸</div>
+
+        <div class="side-decoration side-left">💗</div>
+        <div class="side-decoration side-right">✨</div>
+
+        <div class="top-decoration">
+            🎀 ✨ 💗 ✨ 🎀
+        </div>
+
+        <h1 class="surprise-title">
+            Ada Surat Untukmu!
+        </h1>
+
+        <p class="surprise-subtitle">
+            Ada sesuatu yang ingin kusampaikan.
+            Bukalah perlahan, ya. ♡
+        </p>
+
+        <!-- STIKER HELLO KITTY -->
+        <img
+            src="assets/decorations/kitty/hello-kitty2.png"
+            alt="Hello Kitty dengan pita pink"
+            class="letter-kitty"
+        >
+
+        <!-- AMPLOP -->
+        <div class="envelope-wrapper">
+
+            <div class="envelope" id="envelope">
+
+                <div class="envelope-back"></div>
+
+                <div class="letter-paper">
+
+                    <h2>Untuk Hilya ♡</h2>
+
+                    <p>Hai, Hilya!</p>
+
+                    <p>
+                        Ada banyak hal sederhana yang terkadang
+                        sulit disampaikan secara langsung.
+                        Karena itu, aku ingin menuliskannya
+                        melalui surat kecil ini.
+                    </p>
+
+                    <p>
+                        Terima kasih sudah menjadi bagian dari
+                        cerita dan kenangan yang begitu berarti.
+                        Semoga website kecil ini bisa mengingatkanmu
+                        pada momen-momen indah yang pernah kita lalui.
+                    </p>
+
+                    <p>
+                        Semoga ke depannya ada lebih banyak
+                        cerita, tawa, dan pengalaman baik
+                        yang bisa kita kenang.
+                    </p>
+
+                    <p class="letter-signature">
+                        Dengan penuh kasih, ♡
+                    </p>
+
+                    <p class="letter-signature">
+                        Dari pacarmu yang paling ganteng
+                        se-Trensains. 🎀
+                    </p>
+
+                </div>
+
+                <div class="envelope-front"></div>
+                <div class="envelope-flap"></div>
+                <div class="envelope-heart">♡</div>
+                <div class="envelope-bow">🎀</div>
+
+            </div>
+        </div>
+
+        <!-- TOMBOL BUKA SURAT -->
+
+        <button class="open-button" id="openButton">
+            Buka Surat Kejutan 💌
+        </button>
+
+        <p class="surprise-hint" id="surpriseHint">
+            Tekan tombolnya, ada kejutan kecil menunggumu...
+        </p>
+
+        <!-- TOMBOL LANJUTAN -->
+
+        <a href="moments.html"
+           class="continue-button"
+           id="continueButton">
+            Continue Our Story ♡ ➜
+        </a>
+
+        <div class="top-decoration" style="margin-top:35px;">
+            🌸 ♡ 🎀 ♡ 🌸
+        </div>
+
+        <a href="beginning.html" class="back-link">
+            ← Kembali ke halaman kenangan
+        </a>
+
+    </main>
+
+    <script>
+        const envelope = document.getElementById("envelope");
+        const openButton = document.getElementById("openButton");
+        const surpriseHint = document.getElementById("surpriseHint");
+        const continueButton = document.getElementById("continueButton");
+
+        let isOpen = false;
+
+        function createConfetti() {
+            const colors = [
+                "#ff6fae",
+                "#ffd166",
+                "#a8e6cf",
+                "#cdb4db",
+                "#ff9f9f",
+                "#ffffff",
+                "#f7a8c8"
+            ];
+
+            const rect = envelope.getBoundingClientRect();
+
+            const originX = rect.left + rect.width / 2;
+            const originY = rect.top + rect.height / 2;
+
+            for (let i = 0; i < 120; i++) {
+                const piece = document.createElement("div");
+                piece.className = "confetti";
+
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 120 + Math.random() * 300;
+
+                const x = Math.cos(angle) * distance;
+                const y = Math.sin(angle) * distance;
+
+                piece.style.left = originX + "px";
+                piece.style.top = originY + "px";
+
+                piece.style.backgroundColor =
+                    colors[Math.floor(Math.random() * colors.length)];
+
+                piece.style.setProperty("--x", x + "px");
+                piece.style.setProperty("--y", y + "px");
+
+                piece.style.setProperty(
+                    "--rotation",
+                    Math.random() * 1000 + "deg"
+                );
+
+                piece.style.animationDuration =
+                    (1.3 + Math.random() * 0.8) + "s";
+
+                document.body.appendChild(piece);
+
+                setTimeout(() => piece.remove(), 2300);
+            }
+        }
+
+        openButton.addEventListener("click", function() {
+
+            if (!isOpen) {
+
+                envelope.classList.add("open");
+                createConfetti();
+
+                openButton.textContent = "Tutup Surat 💗";
+
+                surpriseHint.textContent =
+                    "Semoga pesan kecil ini membuat harimu lebih indah. ♡";
+
+                continueButton.style.display = "inline-block";
+
+                isOpen = true;
+
+            } else {
+
+                envelope.classList.remove("open");
+
+                openButton.textContent = "Buka Surat Kejutan 💌";
+
+                surpriseHint.textContent =
+                    "Tekan tombolnya, ada kejutan kecil menunggumu...";
+
+                continueButton.style.display = "none";
+
+                isOpen = false;
+            }
+
+        });
+    </script>
+
+    <script src="music.js"></script>
+
+</body>
+</html>
